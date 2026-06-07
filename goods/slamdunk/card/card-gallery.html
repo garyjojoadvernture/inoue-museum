@@ -38,8 +38,9 @@
         }
 
         .filter-search {
-            flex: 1;
-            min-width: 200px;
+            flex: 0 1 180px;
+            min-width: 120px;
+            max-width: 180px;
             padding: 8px 0;
             border: none;
             border-bottom: 1px solid var(--color-border);
@@ -49,6 +50,20 @@
             color: var(--color-text);
             outline: none;
             transition: border-color 0.2s;
+        }
+
+        .view-all-link {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            letter-spacing: 1px;
+            white-space: nowrap;
+            border-bottom: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .view-all-link:hover {
+            color: var(--color-text);
+            border-bottom-color: var(--color-text);
         }
 
         .filter-search:focus {
@@ -86,7 +101,7 @@
         /* Card grid */
         .card-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 16px;
         }
 
@@ -407,6 +422,7 @@
 
         <div class="filter-bar">
             <input type="text" class="filter-search" id="searchInput" placeholder="Search..." oninput="searchCards()">
+            <a class="view-all-link" id="viewAllLink" href="card-total.html?series=1994CardassSlamDunk" data-i18n="viewAll">查看所有卡片</a>
             <div class="filter-tags" id="filterTags"></div>
         </div>
 
@@ -429,6 +445,7 @@
     <script src="../../../js/navigation.js"></script>
     <script>
         // --- Config ---
+        const seriesParam = new URLSearchParams(window.location.search).get('series') || '1997CardassMasters';
         const config = currentConfig;
         const cardNumbers = config.cardNumbers || Array.from({length: config.totalCards}, (_, i) => i + 1);
         const CARDS_PER_PAGE = config.cardsPerPage || 36;
@@ -439,9 +456,9 @@
         let lastDistance = 0;
 
         const i18n = {
-            zh: { back: '← 返回收藏', search: '搜索卡片...', loadMore: '加载更多', noResults: '没有找到匹配的卡片', tags: ['樱木花道','流川枫','三井寿','仙道彰','宫城良田'] },
-            en: { back: '← Back', search: 'Search cards...', loadMore: 'Load more', noResults: 'No matching cards', tags: ['Hanamichi','Kaede','Mitsui','Toru','Ryota'] },
-            ja: { back: '← 戻る', search: 'カードを検索...', loadMore: 'もっと見る', noResults: '一致するカードがありません', tags: ['桜木花道','流川楓','三井寿','仙道彰','宮城リョータ'] }
+            zh: { back: '← 返回收藏', search: '搜索卡片...', loadMore: '加载更多', noResults: '没有找到匹配的卡片', viewAll: '查看所有卡片', tags: ['樱木花道','流川枫','三井寿','仙道彰','宫城良田'] },
+            en: { back: '← Back', search: 'Search cards...', loadMore: 'Load more', noResults: 'No matching cards', viewAll: 'View all cards', tags: ['Hanamichi','Kaede','Mitsui','Toru','Ryota'] },
+            ja: { back: '← 戻る', search: 'カードを検索...', loadMore: 'もっと見る', noResults: '一致するカードがありません', viewAll: 'すべてのカードを見る', tags: ['桜木花道','流川楓','三井寿','仙道彰','宮城リョータ'] }
         };
 
         const translations = {
@@ -470,6 +487,8 @@
             document.getElementById('seriesDesc').textContent = desc || '';
             document.getElementById('searchInput').placeholder = t.search;
             document.getElementById('noResults').textContent = t.noResults;
+            document.getElementById('viewAllLink').textContent = t.viewAll;
+            document.getElementById('viewAllLink').href = 'card-total.html?series=' + seriesParam;
 
             // Filter tags
             const tagsEl = document.getElementById('filterTags');

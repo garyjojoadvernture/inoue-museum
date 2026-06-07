@@ -49,7 +49,7 @@ const CARD_CONFIGS = {
             en: 'AMADA PP card series, featuring beautiful character illustrations and special scenes.',
             ja: 'AMADA発行のPPカードシリーズ、美しいキャラクターイラストと特別なシーンを収録。'
         },
-        imagePath: '../../../images/goods/slamdunk/card/ppcard/',
+        imagePath: '../../../images/goods/slamdunk/card/1993-1994ppcard/',
         defaultImage: 'default.png',
         totalCards: 0,
         cardsPerPage: 36
