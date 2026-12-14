@@ -257,3 +257,12 @@ img {
         font-size: 16px;
     }
 }
+
+/* ---- 作品栏目暂时隐藏（信息待更新，更新后删除本段即可恢复） ---- */
+/* 顶部导航 / 移动菜单里的"作品"链接 */
+a[data-i18n="nav-works"],
+li:has(> a[data-i18n="nav-works"]) { display: none !important; }
+/* 首页"作品"入口卡片 */
+a[href="work/inouework.html"],
+a[href="work/inouework.html"].nav-list-item,
+li.nav-list-item:has(> a[href="work/inouework.html"]) { display: none !important; }
