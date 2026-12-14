@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLAMDUNK Calendar</title>
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/navigation.css">
+    <style>
+        .back-link {
+            display: inline-block;
+            font-size: 13px;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+            margin-bottom: var(--spacing-lg);
+            border-bottom: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--color-text);
+            border-bottom-color: var(--color-text);
+            opacity: 1;
+        }
+
+        .series-list {
+            list-style: none;
+        }
+
+        .series-entry {
+            border-bottom: 1px solid var(--color-border-light);
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .series-entry:hover {
+            opacity: 0.6;
+        }
+
+        .series-entry-inner {
+            display: flex;
+            gap: var(--spacing-md);
+            padding: var(--spacing-md) 0;
+            align-items: flex-start;
+        }
+
+        .series-thumb {
+            width: 120px;
+            height: 165px;
+            flex-shrink: 0;
+            overflow: hidden;
+            background: var(--color-bg-alt);
+        }
+
+        .series-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(40%);
+            transition: filter 0.3s;
+        }
+
+        .series-entry:hover .series-thumb img {
+            filter: grayscale(0%);
+        }
+
+        .series-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .series-info h3 {
+            font-family: var(--font-serif);
+            font-size: 17px;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .series-info .meta {
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--color-text-light);
+            margin-bottom: 8px;
+        }
+
+        .series-info .desc {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .series-thumb {
+                width: 90px;
+                height: 124px;
+            }
+
+            .series-info h3 {
+                font-size: 15px;
+            }
+
+            .series-info .desc {
+                -webkit-line-clamp: 2;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-inner">
+            <a href="../../../index.html" class="nav-site">井上博物館</a>
+            <div class="nav-links">
+                <a href="../../../work/inouework.html" data-i18n="nav-works">作品</a>
+                <a href="../slamdunkgoods.html" class="active" data-i18n="nav-goods">收藏</a>
+                <a href="../../../about.html" data-i18n="nav-about">关于</a>
+                <a href="../../../guestbook.html" data-i18n="nav-guestbook">留言</a>
+            </div>
+            <div class="language-switcher">
+                <div class="language-dropdown">
+                    <button class="language-btn" onmouseover="showLanguageMenu()" onmouseout="hideLanguageMenu()">
+                        <span data-i18n="lang-label">语言</span><span class="arrow">&#9662;</span>
+                    </button>
+                    <div class="language-list" onmouseover="keepLanguageMenu()" onmouseout="hideLanguageMenu()">
+                        <button class="language-option selected" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+                        <button class="language-option" data-lang="en" onclick="switchLanguage('en')">English</button>
+                        <button class="language-option" data-lang="ja" onclick="switchLanguage('ja')">日本語</button>
+                    </div>
+                </div>
+            </div>
+            <button class="nav-toggle" onclick="openMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="nav-spacer"></div>
+
+    <!-- Mobile Overlay -->
+    <div class="nav-overlay" id="navOverlay">
+        <button class="nav-close" onclick="closeMobileMenu()">&times;</button>
+        <ul class="nav-overlay-links">
+            <li><a href="../../../work/inouework.html" data-i18n="nav-works">作品</a></li>
+            <li><a href="../slamdunkgoods.html" data-i18n="nav-goods">收藏</a></li>
+            <li><a href="../../../about.html" data-i18n="nav-about">关于</a></li>
+            <li><a href="../../../guestbook.html" data-i18n="nav-guestbook">留言</a></li>
+        </ul>
+        <div class="nav-overlay-lang">
+            <button class="selected" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+            <button data-lang="en" onclick="switchLanguage('en')">EN</button>
+            <button data-lang="ja" onclick="switchLanguage('ja')">JP</button>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1 data-i18n="title">SLAMDUNK 日历</h1>
+            <p class="subtitle" data-i18n="subtitle">Calendar Collection</p>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <main class="container section" style="padding-top: 0; max-width: 680px;">
+        <a href="../slamdunkgoods.html" class="back-link" data-i18n="back">&larr; 返回收藏</a>
+        <ul class="series-list" id="seriesList"></ul>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p data-i18n="footer">&copy; 2024 Inoue Museum</p>
+        </div>
+    </footer>
+
+    <script src="../../../js/navigation.js"></script>
+    <script>
+        const CALENDAR_DATA = [
+            {
+                key: '1997',
+                titles: { zh: '1997年挂历', en: '1997 Wall Calendar', ja: '1997年カレンダー' },
+                descriptions: {
+                    zh: '1997年发行的SLAMDUNK挂历，每月配有精美插画，是当年粉丝的必备收藏。',
+                    en: '1997 SLAMDUNK wall calendar with monthly illustrations, a must-have for fans.',
+                    ja: '1997年発売のSLAMDUNKカレンダー、月ごとのイラスト付き。'
+                },
+                type: { zh: '挂历', en: 'Wall Calendar', ja: '壁掛けカレンダー' },
+                year: 1997,
+                image: 'https://img.inouemuseum.com/images/goods/slamdunk/calendar/calendarseries/1997.jpg',
+                dir: '1997',
+                ext: '.jpg',
+                prefix: '',
+                count: 7
+            },
+            {
+                key: '1998',
+                titles: { zh: '1998年挂历', en: '1998 Wall Calendar', ja: '1998年カレンダー' },
+                descriptions: {
+                    zh: '1998年发行的SLAMDUNK挂历，收录了动画经典场景。',
+                    en: '1998 SLAMDUNK wall calendar featuring classic anime scenes.',
+                    ja: '1998年発売のSLAMDUNKカレンダー、アニメの定番シーンを収録。'
+                },
+                type: { zh: '挂历', en: 'Wall Calendar', ja: '壁掛けカレンダー' },
+                year: 1998,
+                image: 'https://img.inouemuseum.com/images/goods/slamdunk/calendar/calendarseries/1998.jpg',
+                dir: '1998',
+                ext: '.jpg',
+                prefix: '',
+                count: 7
+            },
+            {
+                key: '1998-2',
+                titles: { zh: '1998年台历', en: '1998 Desk Calendar', ja: '1998年卓上カレンダー' },
+                descriptions: {
+                    zh: '1998年发行的SLAMDUNK台历，小巧精致，适合桌面摆放。',
+                    en: '1998 SLAMDUNK desk calendar, compact and elegant for desktop display.',
+                    ja: '1998年発売のSLAMDUNK卓上カレンダー、コンパクトで机の上に最適。'
+                },
+                type: { zh: '台历', en: 'Desk Calendar', ja: '卓上カレンダー' },
+                year: 1998,
+                image: 'https://img.inouemuseum.com/images/goods/slamdunk/calendar/calendarseries/1998-2.jpg',
+                dir: '1998-2',
+                ext: '.HEIC',
+                prefix: '0',
+                count: 13
+            },
+            {
+                key: '1999',
+                titles: { zh: '1999年台历', en: '1999 Desk Calendar', ja: '1999年卓上カレンダー' },
+                descriptions: {
+                    zh: '1999年发行的SLAMDUNK台历，以角色特写为主题。',
+                    en: '1999 SLAMDUNK desk calendar with character close-up themes.',
+                    ja: '1999年発売のSLAMDUNK卓上カレンダー、キャラクター特集テーマ。'
+                },
+                type: { zh: '台历', en: 'Desk Calendar', ja: '卓上カレンダー' },
+                year: 1999,
+                image: 'https://img.inouemuseum.com/images/goods/slamdunk/calendar/calendarseries/1999.jpg',
+                dir: '1999',
+                ext: '.jpg',
+                prefix: '',
+                count: 8
+            },
+            {
+                key: '1999shiseido',
+                titles: { zh: '1999年资生堂日历', en: '1999 Shiseido Calendar', ja: '1999年資生堂カレンダー' },
+                descriptions: {
+                    zh: '1999年资生堂联名SLAMDUNK日历，限定合作的珍贵收藏品。',
+                    en: '1999 Shiseido x SLAMDUNK collaboration calendar, a rare collectible.',
+                    ja: '1999年資生堂×SLAMDUNKコラボカレンダー、貴重なコレクタブル。'
+                },
+                type: { zh: '联名日历', en: 'Collab Calendar', ja: 'コラボカレンダー' },
+                year: 1999,
+                image: 'https://img.inouemuseum.com/images/goods/slamdunk/calendar/calendarseries/1999shiseido.jpg',
+                dir: '1999shiseido',
+                ext: '.jpg',
+                prefix: '',
+                count: 2
+            }
+        ];
+
+        const translations = {
+            zh: {
+                'nav-works':'作品','nav-goods':'收藏','nav-about':'关于','nav-guestbook':'留言','lang-label':'语言',
+                'title':'SLAMDUNK 日历','subtitle':'Calendar Collection','back':'← 返回收藏','footer':'© 2024 Inoue Museum'
+            },
+            en: {
+                'nav-works':'Works','nav-goods':'Collection','nav-about':'About','nav-guestbook':'Guestbook','lang-label':'Lang',
+                'title':'SLAMDUNK Calendar','subtitle':'Calendar Collection','back':'← Back','footer':'© 2024 Inoue Museum'
+            },
+            ja: {
+                'nav-works':'作品','nav-goods':'コレクション','nav-about':'紹介','nav-guestbook':'掲示板','lang-label':'言語',
+                'title':'SLAMDUNK カレンダー','subtitle':'Calendar Collection','back':'← 戻る','footer':'© 2024 井上博物館'
+            }
+        };
+
+        function render() {
+            const list = document.getElementById('seriesList');
+            list.innerHTML = CALENDAR_DATA.map(c => `
+                <li class="series-entry" onclick="location.href='calendar-gallery.html?series=${c.key}'">
+                    <div class="series-entry-inner">
+                        <div class="series-thumb">
+                            <img src="${c.image}" alt="${c.titles[currentLang]}" loading="lazy">
+                        </div>
+                        <div class="series-info">
+                            <h3>${c.titles[currentLang]}</h3>
+                            <div class="meta">${c.year} &middot; ${c.type[currentLang]} &middot; ${c.count} pages</div>
+                            <div class="desc">${c.descriptions[currentLang]}</div>
+                        </div>
+                    </div>
+                </li>
+            `).join('');
+        }
+
+        window.addEventListener('langchange', render);
+        document.addEventListener('DOMContentLoaded', render);
+    </script>
+</body>
+</html>

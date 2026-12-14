@@ -423,9 +423,13 @@
 
         // URL encode filename — try NFC first (GitHub Pages), fallback NFD (macOS local)
         function encodePath(path) {
-            return path.split('/').map(function(s) {
+            var m = path.match(/^(https?:\/\/[^/]+)(\/.*)$/);
+            var prefix = '', rest = path;
+            if (m) { prefix = m[1]; rest = m[2]; }
+            var encoded = rest.split('/').map(function(s) {
                 return encodeURIComponent(s.normalize ? s.normalize('NFC') : s);
             }).join('/');
+            return prefix + encoded;
         }
 
         function getLang() {

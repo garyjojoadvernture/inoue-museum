@@ -13,7 +13,7 @@
  * - tag: 标签
  * - image: 图片路径 (设为 null 则显示默认图标)
  * 
- * 图片放置路径: /images/work/timeline/
+ * 图片放置路径: /https://img.inouemuseum.com/images/work/timeline/
  */
 
 const timelineData = [

@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JUMP Magazine Gallery - Inoue Museum</title>
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/navigation.css">
+    <style>
+        .back-link {
+            display: inline-block;
+            font-size: 13px;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+            margin-bottom: var(--spacing-lg);
+            border-bottom: 1px solid transparent;
+            transition: all 0.2s;
+        }
+        .back-link:hover {
+            color: var(--color-text);
+            border-bottom-color: var(--color-text);
+            opacity: 1;
+        }
+        .series-header {
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--color-border-light);
+        }
+        .series-header h2 {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        .series-desc {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+        .gallery-count {
+            font-size: 13px;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+            margin-bottom: var(--spacing-md);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 16px;
+            max-width: 1200px;
+        }
+        .gallery-item {
+            cursor: pointer;
+            overflow: hidden;
+            background: var(--color-bg-alt);
+            aspect-ratio: 3 / 4;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .gallery-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+        /* 实拍照片（书在中间、四周留白）放大充满边框；满幅扫描图保持 */
+        .gallery-item img.zoomin {
+            transform: scale(1.5);
+        }
+        .gallery-item:hover img.zoomin {
+            transform: scale(1.54);
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(20, 20, 20, 0.95);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s;
+        }
+        .lightbox.active { opacity: 1; visibility: visible; }
+        .lightbox img {
+            max-width: 92vw;
+            max-height: 88vh;
+            object-fit: contain;
+        }
+        .lb-close {
+            position: absolute;
+            top: 20px;
+            right: 28px;
+            background: none;
+            border: none;
+            font-size: 34px;
+            color: rgba(255,255,255,0.8);
+            cursor: pointer;
+            z-index: 10;
+            line-height: 1;
+        }
+        .lb-close:hover { color: #fff; }
+        .lb-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255,255,255,0.1);
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: rgba(255,255,255,0.85);
+            transition: all 0.2s;
+            z-index: 10;
+        }
+        .lb-nav:hover { background: rgba(255,255,255,0.2); color: #fff; }
+        .lb-prev { left: 24px; }
+        .lb-next { right: 24px; }
+        .lb-counter {
+            position: absolute;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.75);
+            font-family: var(--font-mono);
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+        @media (max-width: 768px) {
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .lb-nav { width: 36px; height: 36px; font-size: 16px; }
+            .lb-prev { left: 8px; }
+            .lb-next { right: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="top-nav-inner">
+            <a href="../../../index.html" class="nav-site" data-i18n="nav-site">井上博物館</a>
+            <div class="nav-links">
+                <a href="../../../work/inouework.html" data-i18n="nav-works">作品</a>
+                <a href="../../../goods/goods.html" class="active" data-i18n="nav-goods">收藏</a>
+                <a href="../../../about.html" data-i18n="nav-about">关于</a>
+                <a href="../../../guestbook.html" data-i18n="nav-guestbook">留言</a>
+            </div>
+            <div class="language-switcher">
+                <div class="language-dropdown">
+                    <button class="language-btn" onmouseover="showLanguageMenu()" onmouseout="hideLanguageMenu()">
+                        <span data-i18n="lang-label">语言</span><span class="arrow">&#9662;</span>
+                    </button>
+                    <div class="language-list" onmouseover="keepLanguageMenu()" onmouseout="hideLanguageMenu()">
+                        <button class="language-option selected" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+                        <button class="language-option" data-lang="en" onclick="switchLanguage('en')">English</button>
+                        <button class="language-option" data-lang="ja" onclick="switchLanguage('ja')">日本語</button>
+                    </div>
+                </div>
+            </div>
+            <button class="nav-toggle" onclick="openMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="nav-spacer"></div>
+
+    <div class="nav-overlay" id="navOverlay">
+        <button class="nav-close" onclick="closeMobileMenu()">&times;</button>
+        <ul class="nav-overlay-links">
+            <li><a href="../../../work/inouework.html" data-i18n="nav-works">作品</a></li>
+            <li><a href="../../../goods/goods.html" data-i18n="nav-goods">收藏</a></li>
+            <li><a href="../../../about.html" data-i18n="nav-about">关于</a></li>
+            <li><a href="../../../guestbook.html" data-i18n="nav-guestbook">留言</a></li>
+        </ul>
+        <div class="nav-overlay-lang">
+            <button class="selected" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+            <button data-lang="en" onclick="switchLanguage('en')">EN</button>
+            <button data-lang="ja" onclick="switchLanguage('ja')">JP</button>
+        </div>
+    </div>
+
+    <main class="container-wide section">
+        <a href="#" class="back-link" id="backLink" data-i18n="back">&larr; 返回期号列表</a>
+
+        <div class="series-header">
+            <h2 id="seriesTitle"></h2>
+            <p class="series-desc" id="seriesDesc"></p>
+        </div>
+
+        <p class="gallery-count" id="galleryCount"></p>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </main>
+
+    <div class="lightbox" id="lightbox">
+        <button class="lb-close" onclick="closeLightbox()">&times;</button>
+        <button class="lb-nav lb-prev" onclick="navImage(-1)">&#8249;</button>
+        <img id="lbImage" src="" alt="">
+        <button class="lb-nav lb-next" onclick="navImage(1)">&#8250;</button>
+        <div class="lb-counter" id="lbCounter"></div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p data-i18n="footer">&copy; 2024 Inoue Museum</p>
+        </div>
+    </footer>
+
+    <script>
+        var configLoaded = false;
+        (function() {
+            var s = document.createElement('script');
+            s.src = 'jumpbook-config.js?v=' + Date.now();
+            s.onload = function() {
+                configLoaded = true;
+                render();
+            };
+            document.head.appendChild(s);
+        })();
+    </script>
+    <script src="../../../js/navigation.js"></script>
+    <script>
+        var TEXTS = {
+            zh: { desc: "点击图片查看大图 · 支持左右切换", count: "共 {n} 张", back: "← 返回期号列表" },
+            en: { desc: "Click to enlarge · Use arrows to navigate", count: "{n} images", back: "← Back to issues" },
+            ja: { desc: "画像をクリックで拡大 · 左右で切り替え", count: "{n} 枚", back: "← 号一覧に戻る" }
+        };
+
+        var currentCategory = null;
+        var currentIssue = null;
+        var currentIndex = 0;
+
+        function getLang() {
+            var docLang = document.documentElement.lang;
+            var map = { 'zh-CN': 'zh', 'en': 'en', 'ja': 'ja', 'zh': 'zh' };
+            return map[docLang] || localStorage.getItem('inoue-lang') || 'zh';
+        }
+        function encodePath(path) {
+            var m = path.match(/^(https?:\/\/[^/]+)(\/.*)$/);
+            var prefix = '', rest = path;
+            if (m) { prefix = m[1]; rest = m[2]; }
+            var encoded = rest.split('/').map(function(s) {
+                return encodeURIComponent(s.normalize ? s.normalize('NFC') : s);
+            }).join('/');
+            return prefix + encoded;
+        }
+        function imgSrc(file) {
+            return encodePath(JUMPBOOK_CONFIG.imagePath + currentIssue.dir + '/' + file);
+        }
+
+        function render() {
+            if (!configLoaded) return;
+            var lang = getLang();
+            var t = TEXTS[lang] || TEXTS.zh;
+            var params = new URLSearchParams(window.location.search);
+            var catKey = params.get('cat');
+            var issueIdx = parseInt(params.get('issue'), 10);
+
+            JUMPBOOK_CONFIG.categories.forEach(function(c) {
+                if (c.key === catKey) currentCategory = c;
+            });
+            if (currentCategory && !isNaN(issueIdx)) {
+                currentIssue = currentCategory.issues[issueIdx] || null;
+            }
+
+            document.getElementById('backLink').href =
+                'jumpbook-browser.html' + (catKey ? '?cat=' + encodeURIComponent(catKey) : '');
+            document.getElementById('backLink').textContent = t.back;
+
+            var grid = document.getElementById('galleryGrid');
+            grid.innerHTML = '';
+            if (!currentIssue) {
+                document.getElementById('seriesTitle').textContent = '—';
+                document.getElementById('seriesDesc').textContent = '';
+                document.getElementById('galleryCount').textContent = '';
+                return;
+            }
+
+            var catTitle = (currentCategory.title && currentCategory.title[lang]) || currentCategory.key;
+            document.getElementById('seriesTitle').textContent = catTitle + ' · ' + currentIssue.label;
+            document.getElementById('seriesDesc').textContent = t.desc;
+            document.getElementById('galleryCount').textContent =
+                t.count.replace('{n}', currentIssue.files.length);
+
+            currentIssue.files.forEach(function(file, i) {
+                var div = document.createElement('div');
+                div.className = 'gallery-item';
+                div.onclick = (function(idx) { return function() { openLightbox(idx); }; })(i);
+                var img = document.createElement('img');
+                img.src = imgSrc(file);
+                img.alt = currentIssue.label + ' #' + (i + 1);
+                img.loading = 'lazy';
+                if (currentIssue.zoomin) img.className = 'zoomin';
+                div.appendChild(img);
+                grid.appendChild(div);
+            });
+        }
+
+        function openLightbox(index) {
+            currentIndex = index;
+            updateLightbox();
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        function navImage(dir) {
+            var len = currentIssue.files.length;
+            currentIndex = ((currentIndex + dir) % len + len) % len;
+            updateLightbox();
+        }
+        function updateLightbox() {
+            document.getElementById('lbImage').src = imgSrc(currentIssue.files[currentIndex]);
+            document.getElementById('lbCounter').textContent =
+                (currentIndex + 1) + ' / ' + currentIssue.files.length;
+        }
+
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target === this || e.target.id === 'lbImage') closeLightbox();
+        });
+        document.addEventListener('keydown', function(e) {
+            var lb = document.getElementById('lightbox');
+            if (!lb.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') navImage(-1);
+            if (e.key === 'ArrowRight') navImage(1);
+        });
+        (function() {
+            var startX = 0;
+            var lb = document.getElementById('lightbox');
+            lb.addEventListener('touchstart', function(e) {
+                startX = e.changedTouches[0].clientX;
+            }, { passive: true });
+            lb.addEventListener('touchend', function(e) {
+                if (e.target.closest('.lb-nav') || e.target.closest('.lb-close')) return;
+                var diff = e.changedTouches[0].clientX - startX;
+                if (Math.abs(diff) > 40) navImage(diff < 0 ? 1 : -1);
+            }, { passive: true });
+        })();
+
+        document.addEventListener('DOMContentLoaded', render);
+        window.addEventListener('langchange', render);
+
+        const translations = {
+            zh: {
+                'nav-site': '井上博物館', 'nav-works': '作品', 'nav-goods': '收藏',
+                'nav-about': '关于', 'nav-guestbook': '留言', 'lang-label': '语言',
+                'back': '← 返回期号列表', 'footer': '© 2024 Inoue Museum'
+            },
+            en: {
+                'nav-site': 'Inoue Museum', 'nav-works': 'Works', 'nav-goods': 'Collection',
+                'nav-about': 'About', 'nav-guestbook': 'Guestbook', 'lang-label': 'Lang',
+                'back': '← Back to issues', 'footer': '© 2024 Inoue Museum'
+            },
+            ja: {
+                'nav-site': '井上博物館', 'nav-works': '作品', 'nav-goods': 'コレクション',
+                'nav-about': '紹介', 'nav-guestbook': '掲示板', 'lang-label': '言語',
+                'back': '← 号一覧に戻る', 'footer': '© 2024 井上博物館'
+            }
+        };
+    </script>
+</body>
+</html>

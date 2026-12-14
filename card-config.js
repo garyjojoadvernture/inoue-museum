@@ -11,7 +11,7 @@ const currentConfig = {
     totalCards: 26,
 
     // 图片路径
-    imagePath: "../../../images/goods/slamdunk/card/1994CardassSlamDunk/",
+    imagePath: "https://img.inouemuseum.com/images/goods/slamdunk/card/1994CardassSlamDunk/",
     defaultImage: "default.png",
 
     // 延迟加载配置

@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLAMDUNK JUMBO CARDDASS</title>
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/navigation.css">
+    <style>
+        .back-link {
+            display: inline-block;
+            font-size: 13px;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+            margin-bottom: var(--spacing-lg);
+            border-bottom: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--color-text);
+            border-bottom-color: var(--color-text);
+            opacity: 1;
+        }
+
+        .page-title {
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--color-border-light);
+        }
+
+        .page-title h2 {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .page-title .desc {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .card-wrapper {
+            position: relative;
+        }
+
+        .card-label-top {
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .card {
+            aspect-ratio: 3/4;
+            perspective: 800px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s ease;
+            transform-style: preserve-3d;
+        }
+
+        .card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card.no-back {
+            cursor: default;
+        }
+
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            overflow: hidden;
+            background: var(--color-bg-alt);
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .card-face img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-back {
+            transform: rotateY(180deg);
+        }
+
+        .card-face.no-back-face {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-face.no-back-face span {
+            font-size: 12px;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+        }
+
+        .flip-hint {
+            text-align: center;
+            font-size: 11px;
+            color: var(--color-text-light);
+            margin-top: 6px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-inner">
+            <a href="../../../index.html" class="nav-site">井上博物館</a>
+            <div class="nav-links">
+                <a href="../../../work/inouework.html" data-i18n="nav-works">作品</a>
+                <a href="../slamdunkgoods.html" class="active" data-i18n="nav-goods">收藏</a>
+                <a href="../../../about.html" data-i18n="nav-about">关于</a>
+                <a href="../../../guestbook.html" data-i18n="nav-guestbook">留言</a>
+            </div>
+            <div class="language-switcher">
+                <div class="language-dropdown">
+                    <button class="language-btn" onmouseover="showLanguageMenu()" onmouseout="hideLanguageMenu()">
+                        <span data-i18n="lang-label">语言</span><span class="arrow">&#9662;</span>
+                    </button>
+                    <div class="language-list" onmouseover="keepLanguageMenu()" onmouseout="hideLanguageMenu()">
+                        <button class="language-option selected" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+                        <button class="language-option" data-lang="en" onclick="switchLanguage('en')">English</button>
+                        <button class="language-option" data-lang="ja" onclick="switchLanguage('ja')">日本語</button>
+                    </div>
+                </div>
+            </div>
+            <button class="nav-toggle" onclick="openMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="nav-spacer"></div>
+
+    <!-- Mobile Overlay -->
+    <div class="nav-overlay" id="navOverlay">
+        <button class="nav-close" onclick="closeMobileMenu()">&times;</button>
+        <ul class="nav-overlay-links">
+            <li><a href="../../../work/inouework.html" data-i18n="nav-works">作品</a></li>
+            <li><a href="../slamdunkgoods.html" data-i18n="nav-goods">收藏</a></li>
+            <li><a href="../../../about.html" data-i18n="nav-about">关于</a></li>
+            <li><a href="../../../guestbook.html" data-i18n="nav-guestbook">留言</a></li>
+        </ul>
+        <div class="nav-overlay-lang">
+            <button class="selected" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+            <button data-lang="en" onclick="switchLanguage('en')">EN</button>
+            <button data-lang="ja" onclick="switchLanguage('ja')">JP</button>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <main class="container-wide section">
+        <a href="series-browser.html" class="back-link" data-i18n="back">&larr; 返回系列</a>
+
+        <div class="page-title">
+            <h2 id="pageTitle"></h2>
+            <p class="desc" id="pageDesc"></p>
+        </div>
+
+        <div class="card-grid" id="cardGrid"></div>
+    </main>
+
+    <script src="../../../js/navigation.js"></script>
+    <script>
+        const basePath = 'https://img.inouemuseum.com/images/goods/slamdunk/card/jumbocard/';
+
+        const CARDS = [
+            { id: '1', label: 'JUMBO 1' },
+            { id: '2', label: 'JUMBO 2' },
+            { id: '3', label: 'JUMBO 3' },
+            { id: '4', label: 'JUMBO 4' },
+            { id: '5', label: 'JUMBO 5' },
+            { id: 'SEMI', label: 'SEMI JUMBO' }
+        ];
+
+        const i18n = {
+            zh: {
+                back: '← 返回系列',
+                title: 'BANDAI SLAMDUNK JUMBO CARDDASS',
+                desc: '1994年发行，5张JUMBO大卡 + 1张SEMI JUMBO中卡，其中两张闪卡。点击卡片可翻转查看背面。',
+                noBack: '无背面',
+                flip: '点击翻转'
+            },
+            en: {
+                back: '← Back',
+                title: 'BANDAI SLAMDUNK JUMBO CARDDASS',
+                desc: 'Released in 1994, 5 jumbo cards + 1 semi jumbo card, including 2 holographic. Click to flip.',
+                noBack: 'No back',
+                flip: 'Click to flip'
+            },
+            ja: {
+                back: '← シリーズに戻る',
+                title: 'BANDAI SLAMDUNK JUMBO CARDDASS',
+                desc: '1994年発売、ジャンボ5枚+セミジャンボ1枚、ホロ2枚含む。クリックで裏面を表示。',
+                noBack: '裏面なし',
+                flip: 'クリックで回転'
+            }
+        };
+
+        const translations = {
+            zh: { 'nav-works':'作品','nav-goods':'收藏','nav-about':'关于','nav-guestbook':'留言','lang-label':'语言','back':'← 返回系列' },
+            en: { 'nav-works':'Works','nav-goods':'Collection','nav-about':'About','nav-guestbook':'Guestbook','lang-label':'Lang','back':'← Back' },
+            ja: { 'nav-works':'作品','nav-goods':'コレクション','nav-about':'紹介','nav-guestbook':'掲示板','lang-label':'言語','back':'← シリーズに戻る' }
+        };
+
+        function hasBack(id) {
+            return id !== '3';
+        }
+
+        function render() {
+            var t = i18n[currentLang] || i18n.zh;
+            document.getElementById('pageTitle').textContent = t.title;
+            document.getElementById('pageDesc').textContent = t.desc;
+
+            var grid = document.getElementById('cardGrid');
+            grid.innerHTML = CARDS.map(function(card) {
+                var backExists = hasBack(card.id);
+                var cardClass = 'card' + (backExists ? '' : ' no-back');
+                var flipHtml = backExists ? '<div class="flip-hint">' + t.flip + '</div>' : '';
+                var backFace = backExists
+                    ? '<div class="card-face card-back"><img src="' + basePath + card.id + '_B.jpg" alt="' + card.id + ' B"></div>'
+                    : '<div class="card-face card-back no-back-face"><span>' + t.noBack + '</span></div>';
+
+                return '<div class="card-wrapper">' +
+                    '<div class="card-label-top">' + card.label + '</div>' +
+                    '<div class="' + cardClass + '" onclick="' + (backExists ? 'this.classList.toggle(\'flipped\')' : '') + '">' +
+                        '<div class="card-inner">' +
+                            '<div class="card-face card-front"><img src="' + basePath + card.id + '_A.jpg" alt="' + card.id + ' A"></div>' +
+                            backFace +
+                        '</div>' +
+                    '</div>' +
+                    flipHtml +
+                '</div>';
+            }).join('');
+        }
+
+        document.addEventListener('DOMContentLoaded', render);
+        window.addEventListener('langchange', render);
+    </script>
+</body>
+</html>

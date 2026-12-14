@@ -7,7 +7,7 @@ const CARD_CONFIGS = {
             en: '1997 SLAMDUNK Cardass Masters series, featuring exciting scenes and characters from original work, a classic for fan collection.',
             ja: '1997年発行のSLAMDUNKカードダスマスターシリーズ、原作の素晴らしいシーンとキャラクターを収録し、ファンコレクションのクラシックです。'
         },
-        imagePath: '../../../images/goods/slamdunk/card/1997CardassMasters/',
+        imagePath: 'https://img.inouemuseum.com/images/goods/slamdunk/card/1997CardassMasters/',
         defaultImage: 'default.png',
         totalCards: 140,
         cardsPerPage: 36,
@@ -24,7 +24,7 @@ const CARD_CONFIGS = {
             en: 'SLAMDUNK Series B card collection, featuring exciting moments and popular characters from the anime.',
             ja: 'SLAMDUNK Bシリーズカード、アニメのエキサイティングな瞬間と人気キャラクターを厳選。'
         },
-        imagePath: '../../../images/goods/slamdunk/card/seriesB/',
+        imagePath: 'https://img.inouemuseum.com/images/goods/slamdunk/card/seriesB/',
         defaultImage: 'default.png',
         totalCards: 0,
         cardsPerPage: 36
@@ -36,7 +36,7 @@ const CARD_CONFIGS = {
             en: '1994 Bandai card series with battle theme, featuring classic fighting scenes.',
             ja: '1994年バンダイカードシリーズ、バトルをテーマに、クラシックな戦闘シーンを収録。'
         },
-        imagePath: '../../../images/goods/slamdunk/card/1994CardassSlamDunk/',
+        imagePath: 'https://img.inouemuseum.com/images/goods/slamdunk/card/1994CardassSlamDunk/',
         defaultImage: 'default.png',
         totalCards: 12,
         cardsPerPage: 36,
@@ -49,7 +49,7 @@ const CARD_CONFIGS = {
             en: 'AMADA PP card series, featuring beautiful character illustrations and special scenes.',
             ja: 'AMADA発行のPPカードシリーズ、美しいキャラクターイラストと特別なシーンを収録。'
         },
-        imagePath: '../../../images/goods/slamdunk/card/1993-1994ppcard/',
+        imagePath: 'https://img.inouemuseum.com/images/goods/slamdunk/card/1993-1994ppcard/',
         defaultImage: 'default.png',
         totalCards: 0,
         cardsPerPage: 36

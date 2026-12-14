@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="page-title">浪客行 Morning 杂志 - Inoue Museum</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/navigation.css">
+    <style>
+        .back-link {
+            display: inline-block;
+            font-size: 13px;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+            margin-bottom: var(--spacing-lg);
+            border-bottom: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--color-text);
+            border-bottom-color: var(--color-text);
+            opacity: 1;
+        }
+
+        .magazine-count {
+            font-size: 13px;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        /* ── Magazine Grid ── */
+        .magazine-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            max-width: 1080px;
+        }
+
+        .magazine-card {
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .magazine-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .magazine-cover {
+            aspect-ratio: 5 / 7;
+            overflow: hidden;
+            background: var(--color-bg-alt);
+            position: relative;
+        }
+
+        .magazine-cover img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(30%);
+            transition: filter 0.3s ease, transform 0.3s ease;
+        }
+
+        .magazine-card:hover .magazine-cover img {
+            filter: grayscale(0%);
+            transform: scale(1.03);
+        }
+
+        .magazine-cover-badge {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            font-family: var(--font-mono);
+            font-size: 10px;
+            letter-spacing: 0.5px;
+            padding: 2px 8px;
+            border-radius: 2px;
+        }
+
+        .magazine-info {
+            padding: 10px 0 0;
+        }
+
+        .magazine-issue {
+            font-family: var(--font-serif);
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            color: var(--color-text);
+            line-height: 1.4;
+        }
+
+        .magazine-date {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .magazine-chapter {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            margin-top: 2px;
+        }
+
+        /* ── Modal ── */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.97);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s, visibility 0.25s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--color-text-light);
+            cursor: pointer;
+            z-index: 10;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--color-text);
+        }
+
+        .modal-header {
+            position: absolute;
+            top: 20px;
+            left: 24px;
+            z-index: 10;
+        }
+
+        .modal-header-title {
+            font-family: var(--font-serif);
+            font-size: 16px;
+            letter-spacing: 1px;
+            color: var(--color-text);
+        }
+
+        .modal-header-sub {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .modal-image-wrap {
+            max-width: 80vw;
+            max-height: 75vh;
+            position: relative;
+        }
+
+        .modal-image-wrap img {
+            max-width: 80vw;
+            max-height: 75vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .modal-counter {
+            margin-top: 16px;
+            font-family: var(--font-mono);
+            font-size: 13px;
+            color: var(--color-text-light);
+            letter-spacing: 2px;
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.04);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--color-text-secondary);
+            transition: all 0.2s;
+        }
+
+        .modal-nav:hover {
+            background: rgba(0, 0, 0, 0.08);
+            color: var(--color-text);
+        }
+
+        .modal-prev { left: 24px; }
+        .modal-next { right: 24px; }
+
+        /* ── Responsive ── */
+        @media (max-width: 1024px) {
+            .magazine-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .magazine-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .modal-image-wrap,
+            .modal-image-wrap img {
+                max-width: 92vw;
+                max-height: 70vh;
+            }
+
+            .modal-nav {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+
+            .modal-prev { left: 8px; }
+            .modal-next { right: 8px; }
+
+            .modal-header {
+                left: 16px;
+                top: 16px;
+            }
+
+            .modal-header-title {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-inner">
+            <a href="../../index.html" class="nav-site" data-i18n="nav-site">井上博物館</a>
+            <div class="nav-links">
+                <a href="../../work/inouework.html" data-i18n="nav-works">作品</a>
+                <a href="../../goods/goods.html" class="active" data-i18n="nav-goods">收藏</a>
+                <a href="../../about.html" data-i18n="nav-about">关于</a>
+                <a href="../../guestbook.html" data-i18n="nav-guestbook">留言</a>
+            </div>
+            <div class="language-switcher">
+                <div class="language-dropdown">
+                    <button class="language-btn" onmouseover="showLanguageMenu()" onmouseout="hideLanguageMenu()">
+                        <span data-i18n="lang-label">语言</span><span class="arrow">&#9662;</span>
+                    </button>
+                    <div class="language-list" onmouseover="keepLanguageMenu()" onmouseout="hideLanguageMenu()">
+                        <button class="language-option selected" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+                        <button class="language-option" data-lang="en" onclick="switchLanguage('en')">English</button>
+                        <button class="language-option" data-lang="ja" onclick="switchLanguage('ja')">日本語</button>
+                    </div>
+                </div>
+            </div>
+            <button class="nav-toggle" onclick="openMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="nav-spacer"></div>
+
+    <!-- Mobile Overlay -->
+    <div class="nav-overlay" id="navOverlay">
+        <button class="nav-close" onclick="closeMobileMenu()">&times;</button>
+        <ul class="nav-overlay-links">
+            <li><a href="../../work/inouework.html" data-i18n="nav-works">作品</a></li>
+            <li><a href="../../goods/goods.html" data-i18n="nav-goods">收藏</a></li>
+            <li><a href="../../about.html" data-i18n="nav-about">关于</a></li>
+            <li><a href="../../guestbook.html" data-i18n="nav-guestbook">留言</a></li>
+        </ul>
+        <div class="nav-overlay-lang">
+            <button class="selected" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+            <button data-lang="en" onclick="switchLanguage('en')">EN</button>
+            <button data-lang="ja" onclick="switchLanguage('ja')">JP</button>
+        </div>
+    </div>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1 data-i18n="title">浪客行 Morning 杂志</h1>
+            <p class="subtitle" data-i18n="subtitle">Vagabond Magazine Covers</p>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <main class="container-wide section" style="padding-top: 0;">
+        <a href="../../goods/goods.html" class="back-link" data-i18n="back">&larr; 返回收藏</a>
+        <p class="magazine-count" id="magazineCount"></p>
+        <div class="magazine-grid" id="magazineGrid"></div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modal">
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <div class="modal-header">
+            <div class="modal-header-title" id="modalTitle"></div>
+            <div class="modal-header-sub" id="modalSub"></div>
+        </div>
+        <button class="modal-nav modal-prev" onclick="modalPrev()">&#8249;</button>
+        <div class="modal-image-wrap">
+            <img id="modalImg" src="" alt="">
+        </div>
+        <div class="modal-counter" id="modalCounter"></div>
+        <button class="modal-nav modal-next" onclick="modalNext()">&#8250;</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p data-i18n="footer">&copy; 2024 Inoue Museum</p>
+        </div>
+    </footer>
+
+    <script src="../../js/navigation.js"></script>
+    <script>
+        // ── Image base path ──
+        const IMG_BASE = 'https://img.inouemuseum.com/images/goods/vagabond/magazine';
+
+        // ── Magazine Data ──
+        // Each entry: { year, month, day, issue, chapter, folder, images[] }
+        // month/day/chapter are optional (0 = not specified)
+        const MAGAZINE_DATA = [
+            {
+                year: 1999, month: 10, day: 14, issue: '44',
+                folder: '1999_10_14_NO44',
+                images: ['10001.jpg','10002.jpg','10003.jpg','10004.jpg','10005.jpg','10006.jpg','10007.jpg']
+            },
+            {
+                year: 1999, month: 11, day: 4, issue: '47',
+                folder: '1999_11_04_NO47',
+                images: ['10001.jpg','10002.jpg','10003.jpg','10004.jpg','10005.jpg']
+            },
+            {
+                year: 2003, month: 2, day: 7, issue: '11',
+                folder: '2003_02_07_NO11',
+                images: ['10001.jpg','10002.jpg','10003.jpg','10004.jpg']
+            },
+            {
+                year: 2004, month: 6, day: 24, issue: '28',
+                folder: '2004_06_24_NO28',
+                images: ['10001.jpg']
+            },
+            {
+                year: 2005, month: 6, day: 9, issue: '26',
+                folder: '2005_06_09_NO26',
+                images: ['10001.jpg','10002.jpg']
+            },
+            {
+                year: 2006, month: 9, day: 7, issue: '39',
+                folder: '2006_09_07_NO39',
+                images: ['10001.jpg','10002.jpg','10003.jpg','10004.jpg','10005.jpg','10006.jpg','10007.jpg','10008.jpg','10009.jpg']
+            },
+            {
+                year: 2007, month: 0, day: 0, issue: '4&5', combined: true,
+                folder: '2007_NO4and5',
+                images: ['10001.jpg','10002.jpg','10003.jpg']
+            },
+            {
+                year: 2007, month: 8, day: 30, issue: '37',
+                folder: '2007_08_30_NO37',
+                images: ['10001.jpg','10002.jpg','10003.jpg','10004.jpg']
+            },
+            {
+                year: 2007, month: 0, day: 0, issue: '52',
+                folder: '2007_NO52',
+                images: ['10001.jpg','10002.jpg','10003.jpg','10004.jpg','10005.jpg','10006.jpg','10007.jpg','10008.jpg','10009.jpg','10010.jpg','10011.jpg','10012.jpg','10013.jpg']
+            },
+            {
+                year: 2008, month: 0, day: 0, issue: '25',
+                folder: '2008_NO25',
+                images: ['10001.jpg','10002.jpg','10003.jpg','10004.jpg']
+            },
+            {
+                year: 2009, month: 0, day: 0, issue: '10',
+                folder: '2009_NO10',
+                images: ['10001.jpg']
+            },
+            {
+                year: 2009, month: 0, day: 0, issue: '26',
+                folder: '2009_NO26',
+                images: ['10001.jpg','10002.jpg','10003.jpg','10004.jpg','10005.jpg','10006.jpg','10007.jpg','10008.jpg','10009.jpg','10010.jpg']
+            },
+            {
+                year: 2009, month: 0, day: 0, issue: '40&41', combined: true,
+                folder: '2009_NO40and41',
+                images: ['10001.jpg','10002.jpg','10003.jpg','10004.jpg','10005.jpg','10006.jpg','10007.jpg','10008.jpg']
+            },
+            {
+                year: 2010, month: 0, day: 0, issue: '9',
+                folder: '2010_NO9',
+                images: ['10001.jpg','10002.jpg','10003.jpg','10004.jpg']
+            },
+            {
+                year: 2010, month: 0, day: 0, issue: '35',
+                folder: '2010_NO35',
+                images: ['10001.jpg','10002.jpg','10003.jpg','10004.jpg']
+            },
+            {
+                year: 2012, month: 5, day: 31, issue: '25', chapter: 303,
+                folder: '2012_5_31NO25_303',
+                images: ['10001.jpg','10002.jpg','10003.jpg','10004.jpg','10005.jpg']
+            },
+            {
+                year: 2012, month: 7, day: 5, issue: '30',
+                folder: '2012_7_5NO30',
+                images: ['10001.jpg','10002.jpg','10003.jpg','10004.jpg','10005.jpg']
+            },
+            {
+                year: 2013, month: 0, day: 0, issue: '12',
+                folder: '2013_NO12',
+                images: ['10001.jpg','10002.jpg','10003.jpg','10004.jpg','10005.jpg']
+            },
+            {
+                year: 2014, month: 0, day: 0, issue: '7',
+                folder: '2014_NO7',
+                images: ['10001.jpg','10002.jpg','10003.jpg','10004.jpg','10005.jpg']
+            },
+            {
+                year: 2015, month: 2, day: 12, issue: '9', chapter: 323,
+                folder: '2015_2_12No9_323',
+                images: ['10001.jpg','10002.jpg','10003.jpg','10004.jpg']
+            }
+        ];
+
+        // ── i18n labels ──
+        const labels = {
+            zh: {
+                issuePrefix: 'NO.',
+                combinedLabel: '合刊',
+                chapterPrefix: '第',
+                chapterSuffix: '话',
+                countTemplate: '共 {n} 期',
+                photosLabel: '张照片'
+            },
+            en: {
+                issuePrefix: 'NO.',
+                combinedLabel: 'Combined',
+                chapterPrefix: 'Ch.',
+                chapterSuffix: '',
+                countTemplate: '{n} issues',
+                photosLabel: 'photos'
+            },
+            ja: {
+                issuePrefix: 'NO.',
+                combinedLabel: '合併号',
+                chapterPrefix: '第',
+                chapterSuffix: '話',
+                countTemplate: '全{n}号',
+                photosLabel: '枚'
+            }
+        };
+
+        // ── Format helpers ──
+        function formatDate(m, lang) {
+            if (m.month === 0) {
+                return (lang === 'ja' || lang === 'zh') ? m.year + '年' : m.year;
+            }
+            if (lang === 'en') {
+                const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+                return m.day > 0
+                    ? months[m.month - 1] + ' ' + m.day + ', ' + m.year
+                    : months[m.month - 1] + ' ' + m.year;
+            }
+            if (m.day > 0) return m.year + '年' + m.month + '月' + m.day + '日';
+            return m.year + '年' + m.month + '月';
+        }
+
+        function formatIssue(m, lang) {
+            const l = labels[lang] || labels.zh;
+            let issue = l.issuePrefix + m.issue;
+            if (m.combined) issue += ' ' + l.combinedLabel;
+            return issue;
+        }
+
+        function formatChapter(m, lang) {
+            if (!m.chapter) return '';
+            const l = labels[lang] || labels.zh;
+            return l.chapterPrefix + m.chapter + l.chapterSuffix;
+        }
+
+        // ── Render Grid ──
+        function render() {
+            const grid = document.getElementById('magazineGrid');
+            const countEl = document.getElementById('magazineCount');
+            const lang = currentLang || 'zh';
+            const l = labels[lang] || labels.zh;
+
+            countEl.textContent = l.countTemplate.replace('{n}', MAGAZINE_DATA.length);
+
+            grid.innerHTML = MAGAZINE_DATA.map(function(m, idx) {
+                var coverSrc = IMG_BASE + '/' + m.folder + '/' + m.images[0];
+                var dateStr = formatDate(m, lang);
+                var issueStr = formatIssue(m, lang);
+                var chapterStr = formatChapter(m, lang);
+
+                return '<div class="magazine-card" onclick="openModal(' + idx + ')">' +
+                    '<div class="magazine-cover">' +
+                        '<img src="' + coverSrc + '" alt="' + issueStr + '" loading="lazy">' +
+                        '<span class="magazine-cover-badge">' + m.images.length + '</span>' +
+                    '</div>' +
+                    '<div class="magazine-info">' +
+                        '<div class="magazine-issue">' + issueStr + '</div>' +
+                        '<div class="magazine-date">' + dateStr + '</div>' +
+                        (chapterStr ? '<div class="magazine-chapter">' + chapterStr + '</div>' : '') +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        // ── Modal ──
+        var modalIndex = 0;   // which magazine
+        var modalPage = 0;    // which image within magazine
+
+        function openModal(idx) {
+            modalIndex = idx;
+            modalPage = 0;
+            updateModal();
+            document.getElementById('modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function modalPrev() {
+            var m = MAGAZINE_DATA[modalIndex];
+            modalPage = (modalPage - 1 + m.images.length) % m.images.length;
+            updateModal();
+        }
+
+        function modalNext() {
+            var m = MAGAZINE_DATA[modalIndex];
+            modalPage = (modalPage + 1) % m.images.length;
+            updateModal();
+        }
+
+        function updateModal() {
+            var m = MAGAZINE_DATA[modalIndex];
+            var lang = currentLang || 'zh';
+            var l = labels[lang] || labels.zh;
+            var imgSrc = IMG_BASE + '/' + m.folder + '/' + m.images[modalPage];
+
+            document.getElementById('modalImg').src = imgSrc;
+            document.getElementById('modalCounter').textContent =
+                (modalPage + 1) + ' / ' + m.images.length;
+            document.getElementById('modalTitle').textContent =
+                formatIssue(m, lang) + (m.chapter ? '  ' + formatChapter(m, lang) : '');
+            document.getElementById('modalSub').textContent =
+                formatDate(m, lang) + '  ·  ' + m.images.length + ' ' + l.photosLabel;
+        }
+
+        // ── Keyboard nav ──
+        document.addEventListener('keydown', function(e) {
+            var modal = document.getElementById('modal');
+            if (!modal.classList.contains('active')) return;
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowLeft') modalPrev();
+            if (e.key === 'ArrowRight') modalNext();
+        });
+
+        // ── Init ──
+        document.addEventListener('DOMContentLoaded', render);
+        window.addEventListener('langchange', render);
+
+        // ── Translations ──
+        const translations = {
+            zh: {
+                'nav-site': '井上博物館',
+                'nav-works': '作品',
+                'nav-goods': '收藏',
+                'nav-about': '关于',
+                'nav-guestbook': '留言',
+                'lang-label': '语言',
+                'title': '浪客行 Morning 杂志',
+                'subtitle': 'Vagabond Magazine Covers',
+                'back': '← 返回收藏',
+                'footer': '© 2024 Inoue Museum'
+            },
+            en: {
+                'nav-site': 'Inoue Museum',
+                'nav-works': 'Works',
+                'nav-goods': 'Collection',
+                'nav-about': 'About',
+                'nav-guestbook': 'Guestbook',
+                'lang-label': 'Lang',
+                'title': 'Vagabond Morning Magazine',
+                'subtitle': 'Vagabond Magazine Covers',
+                'back': '← Back to Collection',
+                'footer': '© 2024 Inoue Museum'
+            },
+            ja: {
+                'nav-site': '井上博物館',
+                'nav-works': '作品',
+                'nav-goods': 'コレクション',
+                'nav-about': '紹介',
+                'nav-guestbook': '掲示板',
+                'lang-label': '言語',
+                'title': 'バガボンド Morning 雑誌',
+                'subtitle': 'Vagabond Magazine Covers',
+                'back': '← コレクションに戻る',
+                'footer': '© 2024 井上博物館'
+            }
+        };
+    </script>
+</body>
+</html>

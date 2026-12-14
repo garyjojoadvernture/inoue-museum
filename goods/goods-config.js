@@ -3,7 +3,7 @@
  * Goods Category Configuration
  *
  * ============================================================
- *  图片上传位置：images/goods/goodscategory/
+ *  图片上传位置：https://img.inouemuseum.com/images/goods/goodscategory/
  *  配置方法：修改下方 image 字段为图片文件名即可
  * ============================================================
  */
@@ -13,7 +13,7 @@ const goodsConfig = {
     works: [
         {
             // 灌篮高手（已配置）
-            image: "../images/goods/goodscategory/slamdunk.jpg",   // 图片路径
+            image: "https://img.inouemuseum.com/images/goods/goodscategory/slamdunk.jpg",   // 图片路径
             link:  "slamdunk/slamdunkgoods.html",               // 点击跳转
             title: {
                 zh: "灌篮高手",
@@ -23,9 +23,9 @@ const goodsConfig = {
             subtitle: "SLAM DUNK"
         },
         {
-            // 浪客行 —— 将封面图放入 images/goods/goodscategory/ 目录
-            image: "../images/goods/goodscategory/vagabond.jpg",  // ← 改这里
-            link:  "#",                                            // ← 有页面后改这里
+            // 浪客行 —— 将封面图放入 https://img.inouemuseum.com/images/goods/goodscategory/ 目录
+            image: "https://img.inouemuseum.com/images/goods/goodscategory/vagabond.jpg",  // ← 改这里
+            link:  "vagabond/magazine-browser.html",
             title: {
                 zh: "浪客行",
                 en: "VAGABOND",
@@ -34,8 +34,8 @@ const goodsConfig = {
             subtitle: "VAGABOND"
         },
         {
-            // REAL —— 将封面图放入 images/goods/goodscategory/ 目录
-            image: "../images/goods/goodscategory/real.jpg",      // ← 改这里
+            // REAL —— 将封面图放入 https://img.inouemuseum.com/images/goods/goodscategory/ 目录
+            image: "https://img.inouemuseum.com/images/goods/goodscategory/real.jpg",      // ← 改这里
             link:  "#",
             title: {
                 zh: "REAL",
@@ -45,8 +45,8 @@ const goodsConfig = {
             subtitle: "REAL"
         },
         {
-            // 零秒出手 —— 将封面图放入 images/goods/goodscategory/ 目录
-            image: "../images/goods/goodscategory/buzzerbeater.jpg",  // ← 改这里
+            // 零秒出手 —— 将封面图放入 https://img.inouemuseum.com/images/goods/goodscategory/ 目录
+            image: "https://img.inouemuseum.com/images/goods/goodscategory/buzzerbeater.jpg",  // ← 改这里
             link:  "#",
             title: {
                 zh: "零秒出手",

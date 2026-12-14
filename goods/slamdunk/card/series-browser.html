@@ -25,68 +25,62 @@
 
         .series-list {
             list-style: none;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            padding: 0;
         }
 
         .series-entry {
-            border-bottom: 1px solid var(--color-border-light);
             cursor: pointer;
-            transition: opacity 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
 
         .series-entry:hover {
-            opacity: 0.6;
-        }
-
-        .series-entry-inner {
-            display: flex;
-            gap: var(--spacing-md);
-            padding: var(--spacing-md) 0;
-            align-items: flex-start;
+            transform: translateY(-4px);
         }
 
         .series-thumb {
-            width: 120px;
-            height: 165px;
-            flex-shrink: 0;
+            aspect-ratio: 3/4;
             overflow: hidden;
             background: var(--color-bg-alt);
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 10px;
         }
 
         .series-thumb img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            filter: grayscale(40%);
-            transition: filter 0.3s;
+            filter: grayscale(20%);
+            transition: filter 0.3s, transform 0.3s;
         }
 
         .series-entry:hover .series-thumb img {
             filter: grayscale(0%);
-        }
-
-        .series-info {
-            flex: 1;
-            min-width: 0;
+            transform: scale(1.03);
         }
 
         .series-info h3 {
             font-family: var(--font-serif);
-            font-size: 17px;
-            letter-spacing: 1px;
+            font-size: 15px;
+            letter-spacing: 0.5px;
             margin-bottom: 4px;
+            line-height: 1.4;
         }
 
         .series-info .meta {
             font-family: var(--font-mono);
-            font-size: 12px;
+            font-size: 11px;
             color: var(--color-text-light);
-            margin-bottom: 8px;
+            margin-bottom: 4px;
         }
 
         .series-info .desc {
-            font-size: 14px;
+            font-size: 13px;
             color: var(--color-text-secondary);
-            line-height: 1.7;
+            line-height: 1.6;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -94,13 +88,13 @@
         }
 
         @media (max-width: 768px) {
-            .series-thumb {
-                width: 90px;
-                height: 124px;
+            .series-list {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
             }
 
             .series-info h3 {
-                font-size: 15px;
+                font-size: 14px;
             }
 
             .series-info .desc {
@@ -164,7 +158,7 @@
     </div>
 
     <!-- Main -->
-    <main class="container section" style="padding-top: 0; max-width: 680px;">
+    <main class="container-wide section" style="padding-top: 0;">
         <a href="../slamdunkgoods.html" class="back-link" data-i18n="back">&larr; 返回收藏</a>
         <ul class="series-list" id="seriesList"></ul>
     </main>
@@ -183,43 +177,169 @@
                 key: '1997CardassMasters',
                 titles: { zh: '1997 Cardass Masters系列', en: '1997 Cardass Masters Series', ja: '1997 カードダスマスターズ' },
                 descriptions: {
-                    zh: '1997年推出的Cardass Masters系列是Bandai发行的经典集换式卡片游戏。共145张卡片，涵盖主要角色及比赛经典场景。',
-                    en: 'The 1997 Cardass Masters series by Bandai is a classic collectible card game with 145 cards featuring main characters and iconic match scenes.',
-                    ja: '1997年発売のカードダスマスターズシリーズはバンダイの交換式カードゲーム。全145枚、主要キャラクターと試合の名場面を収録。'
+                    zh: '1998年 BANDAI SLAMDUNK CARDDASS MASTER 原画，135普卡+5SP金卡。',
+                    en: '1998 BANDAI SLAMDUNK CARDDASS MASTER, 135 regular + 5 SP gold cards.',
+                    ja: '1998年 BANDAI SLAMDUNK CARDDASS MASTER、通常135枚+SP金箔5枚。'
                 },
-                totalCards: 145,
+                totalCards: 140,
                 year: 1997,
                 page: 'card-gallery.html',
                 series: '1997CardassMasters',
-                image: '../../../images/goods/slamdunk/card/cardseries/1997-cardass-masters.png'
+                image: 'https://img.inouemuseum.com/images/goods/slamdunk/card/cardseries/1997-cardass-masters.png'
             },
             {
                 key: '1994CardassSlamDunk',
                 titles: { zh: '1994 CARDDASS 激斗卡', en: '1994 CARDDASS Battle Cards', ja: '1994 カードダス激闘カード' },
                 descriptions: {
-                    zh: '万代于1994-1995年推出的官方卡牌产品，共6弹252张卡片，以TV动画内容为基础。',
-                    en: 'Official card product by Bandai (1994-1995), 6 sets with 252 cards based on the TV anime.',
-                    ja: '1994-1995年にバンダイが発売した公式カード製品。全6弾252枚、TVアニメベース。'
+                    zh: '1994年 BANDAI万代灌篮高手激斗系列收藏卡，共六弹252张。',
+                    en: '1994 BANDAI SLAMDUNK battle series collectible cards, 6 sets with 252 cards.',
+                    ja: '1994年 BANDAI スラムダンク激闘シリーズコレクションカード、全6弾252枚。'
                 },
                 totalCards: 252,
                 year: 1994,
                 page: 'card-gallery.html',
                 series: '1994CardassSlamDunk',
-                image: '../../../images/goods/slamdunk/card/cardseries/1994carddass.jpg'
+                image: 'https://img.inouemuseum.com/images/goods/slamdunk/card/cardseries/1994carddass.jpg'
             },
             {
                 key: 'ppcard',
                 titles: { zh: '1993 AMADA PP卡', en: '1993 AMADA PP Cards', ja: '1993 アマダPPカード' },
                 descriptions: {
-                    zh: 'AMADA于1993-1994年发行，共3弹146张卡片，含30张闪卡、8张银卡、108张普通卡。',
-                    en: 'Released by AMADA (1993-1994), 3 sets with 146 cards including 30 foil, 8 silver, and 108 regular.',
-                    ja: '1993-1994年にAMADAが発売。3弾146枚、ホイル30枚、シルバー8枚、通常108枚。'
+                    zh: '1993-1994年 AMADA SLAMDUNK PP系列收藏卡，全套共3弹158张。',
+                    en: '1993-1994 AMADA SLAMDUNK PP series collectible cards, 3 sets with 158 cards.',
+                    ja: '1993-1994年 AMADA SLAMDUNK PPシリーズコレクションカード、全3弾158枚。'
                 },
-                totalCards: 146,
+                totalCards: 158,
                 year: 1993,
-                page: 'card-gallery.html',
+                page: 'card-total.html',
                 series: 'ppcard',
-                image: '../../../images/goods/slamdunk/card/cardseries/1993pp.jpg'
+                image: 'https://img.inouemuseum.com/images/goods/slamdunk/card/cardseries/1993pp.jpg'
+            },
+            {
+                key: 'amadahero',
+                titles: { zh: '1993 AMADA Hero Collection', en: '1993 AMADA Hero Collection', ja: '1993 アマダ Hero Collection' },
+                descriptions: {
+                    zh: '1993~1994年 AMADA SLAMDUNK Hero Collection系列收藏卡，全套共两弹278张。',
+                    en: '1993-1994 AMADA SLAMDUNK Hero Collection series, 2 sets with 278 cards.',
+                    ja: '1993-1994年 AMADA SLAMDUNK Hero Collectionシリーズ、全2弾278枚。'
+                },
+                totalCards: 278,
+                year: 1993,
+                page: 'card-all.html',
+                series: '1993-1994AmadaHeroCard',
+                image: 'https://img.inouemuseum.com/images/goods/slamdunk/card/cardseries/1993-1994amadahero.jpg'
+            },
+            {
+                key: 'jumbocard',
+                titles: { zh: '1994 JUMBO CARDDASS', en: '1994 JUMBO CARDDASS', ja: '1994 ジャンボカードダス' },
+                descriptions: {
+                    zh: '1994年 BANDAI SLAMDUNK JUMBO CARDDASS 收藏卡，5张JUMBO大卡+1张SEMI JUMBO中卡，其中两张闪卡。',
+                    en: '1994 BANDAI SLAMDUNK JUMBO CARDDASS, 5 jumbo cards + 1 semi jumbo card, including 2 holographic.',
+                    ja: '1994年 BANDAI SLAMDUNK JUMBO CARDDASS、ジャンボ5枚+セミジャンボ1枚、ホロ2枚含む。'
+                },
+                totalCards: 6,
+                year: 1994,
+                page: 'card-jumbo.html',
+                series: 'jumbocard',
+                image: 'https://img.inouemuseum.com/images/goods/slamdunk/card/cardseries/jumbocard.jpg'
+            },
+            {
+                key: 'starmember',
+                titles: { zh: '1994 全明星系列', en: '1994 Star Member', ja: '1994 スターメンバー' },
+                descriptions: {
+                    zh: '1994年 BANDAI SLAMDUNK 灌篮高手全明星系列收藏卡，全套共3弹105张。',
+                    en: '1994 BANDAI SLAMDUNK Star Member series, 3 sets with 105 cards.',
+                    ja: '1994年 BANDAI SLAMDUNK スターメンバーシリーズ、全3弾105枚。'
+                },
+                totalCards: 105,
+                year: 1994,
+                page: 'card-all.html',
+                series: 'starmember',
+                image: 'https://img.inouemuseum.com/images/goods/slamdunk/card/cardseries/starmember.jpg'
+            },
+            {
+                key: 'bromide',
+                titles: { zh: '1995 东映A3日历卡', en: '1995 Toei A3 Calendar', ja: '1995 東映A3カレンダー' },
+                descriptions: {
+                    zh: '1995年 东映动画灌篮高手A3日历收藏卡，共3张。',
+                    en: '1995 Toei Animation SLAMDUNK A3 calendar cards, 3 cards.',
+                    ja: '1995年 東映アニメーション SLAMDUNK A3カレンダーカード、3枚。'
+                },
+                totalCards: 3,
+                year: 1995,
+                page: 'card-bromide.html',
+                series: '1995SuperJumboBromide',
+                image: 'https://img.inouemuseum.com/images/goods/slamdunk/card/cardseries/1995superjumbobromide.jpg'
+            },
+            {
+                key: 'laminate',
+                titles: { zh: '1990s 动画塑封卡', en: '1990s Laminate Cards', ja: '1990s アニメラミネートカード' },
+                descriptions: {
+                    zh: '1990年代 灌篮高手动画塑封收藏卡，共60张。',
+                    en: '1990s SLAMDUNK animation laminate collectible cards, 60 cards.',
+                    ja: '1990年代 SLAMDUNK アニメラミネートコレクションカード、60枚。'
+                },
+                totalCards: 60,
+                year: 1990,
+                page: 'card-all.html',
+                series: '1990sLaminateCard',
+                image: 'https://img.inouemuseum.com/images/goods/slamdunk/card/cardseries/1990slaminatecard.jpg'
+            },
+            {
+                key: 'amadaDX',
+                titles: { zh: '1994 AMADA DX大卡', en: '1994 AMADA DX Cards', ja: '1994 AMADA DXカード' },
+                descriptions: {
+                    zh: '1994年 AMADA天田灌篮高手DX系列双面大卡，共27张，尺寸约131x191mm。',
+                    en: '1994 AMADA SLAMDUNK DX double-sided large cards, 27 cards, ~131x191mm.',
+                    ja: '1994年 AMADA SLAMDUNK DXシリーズ両面大カード、27枚、約131x191mm。'
+                },
+                totalCards: 27,
+                year: 1994,
+                page: 'card-all.html',
+                series: '1994AmadaDX',
+                image: 'https://img.inouemuseum.com/images/goods/slamdunk/card/cardseries/1994AmadaDX.jpg'
+            },
+            {
+                key: 'lottekira',
+                titles: { zh: '1994 LOTTE全闪卡', en: '1994 LOTTE Holo Cards', ja: '1994 ロッテホロカード' },
+                descriptions: {
+                    zh: '1994年 LOTTE乐天灌篮高手全闪收藏卡，均为钻石硬闪，共36张齐全。',
+                    en: '1994 LOTTE SLAMDUNK holographic cards, all diamond holo, 36 cards complete.',
+                    ja: '1994年 LOTTE SLAMDUNK ホログラムカード、全てダイヤモンドホロ、全36枚。'
+                },
+                totalCards: 36,
+                year: 1994,
+                page: 'card-all.html',
+                series: '1994lottekiracard',
+                image: 'https://img.inouemuseum.com/images/goods/slamdunk/card/cardseries/1994lottekira.jpg'
+            },
+            {
+                key: 'banpersto',
+                titles: { zh: '1994 眼镜厂收藏卡', en: '1994 BANPERSTO Cards', ja: '1994 バンプレストカード' },
+                descriptions: {
+                    zh: '1994年 BANPERSTO眼镜厂灌篮高手收藏卡，普通尺寸24张，小尺寸48张。',
+                    en: '1994 BANPERSTO SLAMDUNK cards, 24 regular size + 48 small size.',
+                    ja: '1994年 バンプレスト SLAMDUNK カード、通常24枚+小サイズ48枚。'
+                },
+                totalCards: 72,
+                year: 1994,
+                page: 'card-all.html',
+                series: '1994BANPERSTO',
+                image: 'https://img.inouemuseum.com/images/goods/slamdunk/card/cardseries/1994BANPERSTO.jpg'
+            },
+            {
+                key: 'banperstoJumbo',
+                titles: { zh: '1994 眼镜厂大号卡', en: '1994 BANPERSTO Jumbo', ja: '1994 バンプレストジャンボ' },
+                descriptions: {
+                    zh: '1994年 BANPERSTO眼镜厂灌篮高手大号收藏卡，纸质垫板尺寸约17.5x25cm，分两弹每弹24张，全套共48张。',
+                    en: '1994 BANPERSTO SLAMDUNK jumbo cards, ~17.5x25cm, 2 sets of 24, 48 cards total.',
+                    ja: '1994年 バンプレスト SLAMDUNK ジャンボカード、約17.5x25cm、2弾各24枚、全48枚。'
+                },
+                totalCards: 48,
+                year: 1994,
+                page: 'card-all.html',
+                series: '1994BANPERSTO_JUMBO',
+                image: 'https://img.inouemuseum.com/images/goods/slamdunk/card/cardseries/1994BANPERSTO_JUMBO.jpg'
             }
         ];
 
@@ -242,15 +362,13 @@
             const list = document.getElementById('seriesList');
             list.innerHTML = SERIES_DATA.map(s => `
                 <li class="series-entry" onclick="location.href='${s.page}?series=${s.series}'">
-                    <div class="series-entry-inner">
-                        <div class="series-thumb">
-                            <img src="${s.image}" alt="${s.titles[currentLang]}" loading="lazy">
-                        </div>
-                        <div class="series-info">
-                            <h3>${s.titles[currentLang]}</h3>
-                            <div class="meta">${s.year} &middot; ${s.totalCards} cards</div>
-                            <div class="desc">${s.descriptions[currentLang]}</div>
-                        </div>
+                    <div class="series-thumb">
+                        <img src="${s.image}" alt="${s.titles[currentLang]}" loading="lazy">
+                    </div>
+                    <div class="series-info">
+                        <h3>${s.titles[currentLang]}</h3>
+                        <div class="meta">${s.year} &middot; ${s.totalCards} cards</div>
+                        <div class="desc">${s.descriptions[currentLang]}</div>
                     </div>
                 </li>
             `).join('');

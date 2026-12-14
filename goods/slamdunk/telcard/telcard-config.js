@@ -3,7 +3,7 @@
  * SlamDunk Phone Card Collection Configuration
  *
  * ============================================================
- *  图片上传位置：images/goods/slamdunk/telcard/
+ *  图片上传位置：https://img.inouemuseum.com/images/goods/slamdunk/telcard/
  *  配置方法：在下方 cards 数组中添加条目即可
  * ============================================================
  */
@@ -23,7 +23,7 @@ const telcardConfig = {
     },
 
     // 图片目录（相对于本页面的路径）
-    imagePath: "../../../images/goods/slamdunk/telcard/",
+    imagePath: "https://img.inouemuseum.com/images/goods/slamdunk/telcard/",
 
     // 卡片列表
     cards: [

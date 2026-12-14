@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLAMDUNK Card - All</title>
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/navigation.css">
+    <style>
+        .total-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .total-item img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+            background: var(--color-bg-alt);
+        }
+
+        .back-link {
+            display: inline-block;
+            font-size: 13px;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+            margin-bottom: var(--spacing-lg);
+            border-bottom: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--color-text);
+            border-bottom-color: var(--color-text);
+            opacity: 1;
+        }
+
+        .total-header {
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--color-border-light);
+        }
+
+        .total-header h2 {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .total-count {
+            font-size: 13px;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--color-text-light);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-inner">
+            <a href="../../../index.html" class="nav-site">井上博物館</a>
+            <div class="nav-links">
+                <a href="../../../work/inouework.html" data-i18n="nav-works">作品</a>
+                <a href="../slamdunkgoods.html" class="active" data-i18n="nav-goods">收藏</a>
+                <a href="../../../about.html" data-i18n="nav-about">关于</a>
+                <a href="../../../guestbook.html" data-i18n="nav-guestbook">留言</a>
+            </div>
+            <div class="language-switcher">
+                <div class="language-dropdown">
+                    <button class="language-btn" onmouseover="showLanguageMenu()" onmouseout="hideLanguageMenu()">
+                        <span data-i18n="lang-label">语言</span><span class="arrow">&#9662;</span>
+                    </button>
+                    <div class="language-list" onmouseover="keepLanguageMenu()" onmouseout="hideLanguageMenu()">
+                        <button class="language-option selected" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+                        <button class="language-option" data-lang="en" onclick="switchLanguage('en')">English</button>
+                        <button class="language-option" data-lang="ja" onclick="switchLanguage('ja')">日本語</button>
+                    </div>
+                </div>
+            </div>
+            <button class="nav-toggle" onclick="openMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="nav-spacer"></div>
+
+    <!-- Mobile Overlay -->
+    <div class="nav-overlay" id="navOverlay">
+        <button class="nav-close" onclick="closeMobileMenu()">&times;</button>
+        <ul class="nav-overlay-links">
+            <li><a href="../../../work/inouework.html" data-i18n="nav-works">作品</a></li>
+            <li><a href="../slamdunkgoods.html" data-i18n="nav-goods">收藏</a></li>
+            <li><a href="../../../about.html" data-i18n="nav-about">关于</a></li>
+            <li><a href="../../../guestbook.html" data-i18n="nav-guestbook">留言</a></li>
+        </ul>
+        <div class="nav-overlay-lang">
+            <button class="selected" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+            <button data-lang="en" onclick="switchLanguage('en')">EN</button>
+            <button data-lang="ja" onclick="switchLanguage('ja')">JP</button>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <main class="container-wide section">
+        <a href="series-browser.html" class="back-link" id="backLink" data-i18n="back">&larr; 返回系列</a>
+
+        <div class="total-header">
+            <h2 id="totalTitle"></h2>
+            <p class="total-count" id="totalCount"></p>
+        </div>
+
+        <div class="loading" id="loading">Loading...</div>
+        <div class="total-list" id="totalList"></div>
+    </main>
+
+    <script src="../../../js/navigation.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const folder = urlParams.get('series') || '1993-1994AmadaHeroCard';
+        const basePath = 'https://img.inouemuseum.com/images/goods/slamdunk/card/' + folder + '/';
+
+        const TITLES = {
+            '1993-1994AmadaHeroCard': {
+                zh: 'AMADA Hero Collection',
+                en: 'AMADA Hero Collection',
+                ja: 'AMADA Hero Collection'
+            },
+            'starmember': {
+                zh: 'SLAMDUNK 全明星系列',
+                en: 'SLAMDUNK Star Member',
+                ja: 'SLAMDUNK スターメンバー'
+            },
+            '1990sLaminateCard': {
+                zh: '灌篮高手动画塑封收藏卡',
+                en: 'SLAMDUNK Laminate Cards',
+                ja: 'SLAMDUNK ラミネートカード'
+            },
+            '1994AmadaDX': {
+                zh: 'AMADA DX系列双面大卡',
+                en: 'AMADA DX Double-sided Cards',
+                ja: 'AMADA DXシリーズ両面大カード'
+            },
+            '1994lottekiracard': {
+                zh: 'LOTTE乐天全闪收藏卡',
+                en: 'LOTTE Holo Cards',
+                ja: 'LOTTE ホログラムカード'
+            },
+            '1994BANPERSTO': {
+                zh: 'BANPERSTO眼镜厂收藏卡',
+                en: 'BANPERSTO Cards',
+                ja: 'バンプレストカード'
+            },
+            '1994BANPERSTO_JUMBO': {
+                zh: 'BANPERSTO眼镜厂大号收藏卡',
+                en: 'BANPERSTO Jumbo Cards',
+                ja: 'バンプレストジャンボカード'
+            }
+        };
+
+        const i18n = {
+            zh: { back: '← 返回系列', count: '共 {n} 张' },
+            en: { back: '← Back to series', count: '{n} images' },
+            ja: { back: '← シリーズに戻る', count: '{n} 枚' }
+        };
+
+        const translations = {
+            zh: { 'nav-works':'作品','nav-goods':'收藏','nav-about':'关于','nav-guestbook':'留言','lang-label':'语言','back':'← 返回系列' },
+            en: { 'nav-works':'Works','nav-goods':'Collection','nav-about':'About','nav-guestbook':'Guestbook','lang-label':'Lang','back':'← Back' },
+            ja: { 'nav-works':'作品','nav-goods':'コレクション','nav-about':'紹介','nav-guestbook':'掲示板','lang-label':'言語','back':'← シリーズに戻る' }
+        };
+
+        function imageExists(src) {
+            return new Promise(function(resolve) {
+                var img = new Image();
+                img.onload = function() { resolve(true); };
+                img.onerror = function() { resolve(false); };
+                img.src = src;
+            });
+        }
+
+        let _loading = false;
+        async function loadImages() {
+            if (_loading) return;
+            _loading = true;
+            var list = document.getElementById('totalList');
+            var loadingEl = document.getElementById('loading');
+            list.innerHTML = '';
+            loadingEl.style.display = 'block';
+            var count = 0;
+
+            for (var i = 1; i <= 999; i++) {
+                var src = basePath + i + '.jpg';
+                var exists = await imageExists(src);
+                if (!exists) break;
+
+                var item = document.createElement('div');
+                item.className = 'total-item';
+                item.innerHTML = '<img src="' + src + '" alt="' + i + '">';
+                list.appendChild(item);
+                count++;
+            }
+
+            loadingEl.style.display = 'none';
+            _loading = false;
+
+            var t = i18n[currentLang] || i18n.zh;
+            var titleInfo = TITLES[folder];
+            var title = titleInfo ? titleInfo[currentLang] || titleInfo.zh : folder;
+            document.getElementById('totalTitle').textContent = title;
+            document.getElementById('totalCount').textContent = t.count.replace('{n}', count);
+            document.getElementById('backLink').textContent = t.back;
+        }
+
+        document.addEventListener('DOMContentLoaded', loadImages);
+        window.addEventListener('langchange', loadImages);
+    </script>
+</body>
+</html>

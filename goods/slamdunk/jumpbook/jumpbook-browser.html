@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JUMP Magazine - Inoue Museum</title>
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/navigation.css">
+    <style>
+        .back-link {
+            display: inline-block;
+            font-size: 13px;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+            margin-bottom: var(--spacing-lg);
+            border-bottom: 1px solid transparent;
+            transition: all 0.2s;
+        }
+        .back-link:hover {
+            color: var(--color-text);
+            border-bottom-color: var(--color-text);
+            opacity: 1;
+        }
+        .series-header {
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--color-border-light);
+        }
+        .series-header h2 {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        .series-desc {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.8;
+        }
+        .gallery-count {
+            font-size: 13px;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+            margin-bottom: var(--spacing-md);
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 24px;
+            max-width: 1080px;
+        }
+        .gallery-item {
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+        .gallery-item-img {
+            aspect-ratio: 3 / 4;
+            overflow: hidden;
+            background: var(--color-bg-alt);
+        }
+        .gallery-item-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(40%);
+            transition: filter 0.3s ease;
+        }
+        /* 实拍封面（书在中间、四周留白）放大裁掉留白，充满边框 */
+        .gallery-item-img img.zoomin {
+            transform: scale(1.5);
+        }
+        .gallery-item:hover .gallery-item-img img {
+            filter: grayscale(0%);
+        }
+        .gallery-item-title {
+            padding: 12px 0 0;
+            font-family: var(--font-serif);
+            font-size: 14px;
+            letter-spacing: 1px;
+            color: var(--color-text);
+            line-height: 1.4;
+        }
+        .gallery-item-index {
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: var(--color-text-light);
+            margin-top: 2px;
+            letter-spacing: 1px;
+        }
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <div class="top-nav-inner">
+            <a href="../../../index.html" class="nav-site" data-i18n="nav-site">井上博物館</a>
+            <div class="nav-links">
+                <a href="../../../work/inouework.html" data-i18n="nav-works">作品</a>
+                <a href="../../../goods/goods.html" class="active" data-i18n="nav-goods">收藏</a>
+                <a href="../../../about.html" data-i18n="nav-about">关于</a>
+                <a href="../../../guestbook.html" data-i18n="nav-guestbook">留言</a>
+            </div>
+            <div class="language-switcher">
+                <div class="language-dropdown">
+                    <button class="language-btn" onmouseover="showLanguageMenu()" onmouseout="hideLanguageMenu()">
+                        <span data-i18n="lang-label">语言</span><span class="arrow">&#9662;</span>
+                    </button>
+                    <div class="language-list" onmouseover="keepLanguageMenu()" onmouseout="hideLanguageMenu()">
+                        <button class="language-option selected" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+                        <button class="language-option" data-lang="en" onclick="switchLanguage('en')">English</button>
+                        <button class="language-option" data-lang="ja" onclick="switchLanguage('ja')">日本語</button>
+                    </div>
+                </div>
+            </div>
+            <button class="nav-toggle" onclick="openMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="nav-spacer"></div>
+
+    <div class="nav-overlay" id="navOverlay">
+        <button class="nav-close" onclick="closeMobileMenu()">&times;</button>
+        <ul class="nav-overlay-links">
+            <li><a href="../../../work/inouework.html" data-i18n="nav-works">作品</a></li>
+            <li><a href="../../../goods/goods.html" data-i18n="nav-goods">收藏</a></li>
+            <li><a href="../../../about.html" data-i18n="nav-about">关于</a></li>
+            <li><a href="../../../guestbook.html" data-i18n="nav-guestbook">留言</a></li>
+        </ul>
+        <div class="nav-overlay-lang">
+            <button class="selected" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+            <button data-lang="en" onclick="switchLanguage('en')">EN</button>
+            <button data-lang="ja" onclick="switchLanguage('ja')">JP</button>
+        </div>
+    </div>
+
+    <main class="container-wide section">
+        <a href="../slamdunkgoods.html" class="back-link" id="backLink" data-i18n="back">&larr; 返回 SLAM DUNK 收藏</a>
+
+        <div class="series-header">
+            <h2 id="seriesTitle"></h2>
+            <p class="series-desc" id="seriesDesc"></p>
+        </div>
+
+        <p class="gallery-count" id="galleryCount"></p>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p data-i18n="footer">&copy; 2024 Inoue Museum</p>
+        </div>
+    </footer>
+
+    <script>
+        var configLoaded = false;
+        (function() {
+            var s = document.createElement('script');
+            s.src = 'jumpbook-config.js?v=' + Date.now();
+            s.onload = function() {
+                configLoaded = true;
+                render();
+            };
+            document.head.appendChild(s);
+        })();
+    </script>
+    <script src="../../../js/navigation.js"></script>
+    <script>
+        var TEXTS = {
+            zh: {
+                listTitle: "JUMP 杂志收藏",
+                listDesc: "《周刊少年 JUMP》井上雄彦作品封面与特辑收藏",
+                catDesc: "期号一览 · 点击查看详情",
+                backCats: "← 返回 JUMP 杂志分类",
+                backGoods: "← 返回 SLAM DUNK 收藏",
+                countCat: "共 {n} 个分类",
+                countIssue: "共 {n} 期",
+                imgCount: "{n} 张图片"
+            },
+            en: {
+                listTitle: "JUMP Magazine Collection",
+                listDesc: "Weekly Shonen JUMP covers & features by Takehiko Inoue",
+                catDesc: "List of issues · Click to view details",
+                backCats: "← Back to JUMP Magazine",
+                backGoods: "← Back to SLAM DUNK",
+                countCat: "{n} categories",
+                countIssue: "{n} issues",
+                imgCount: "{n} images"
+            },
+            ja: {
+                listTitle: "ジャンプ雑誌コレクション",
+                listDesc: "週刊少年ジャンプ 井上雄彦作品の表紙・特集コレクション",
+                catDesc: "号の一覧 · クリックで詳細を見る",
+                backCats: "← ジャンプ雑誌に戻る",
+                backGoods: "← SLAM DUNK コレクションに戻る",
+                countCat: "{n} カテゴリ",
+                countIssue: "{n} 号",
+                imgCount: "{n} 枚"
+            }
+        };
+
+        function getLang() {
+            var docLang = document.documentElement.lang;
+            var map = { 'zh-CN': 'zh', 'en': 'en', 'ja': 'ja', 'zh': 'zh' };
+            return map[docLang] || localStorage.getItem('inoue-lang') || 'zh';
+        }
+
+        // URL-encode each path segment; normalize NFC for GitHub Pages / NFD tolerance
+        function encodePath(path) {
+            var m = path.match(/^(https?:\/\/[^/]+)(\/.*)$/);
+            var prefix = '', rest = path;
+            if (m) { prefix = m[1]; rest = m[2]; }
+            var encoded = rest.split('/').map(function(s) {
+                return encodeURIComponent(s.normalize ? s.normalize('NFC') : s);
+            }).join('/');
+            return prefix + encoded;
+        }
+
+        function render() {
+            if (!configLoaded) return;
+            var lang = getLang();
+            var t = TEXTS[lang] || TEXTS.zh;
+            var params = new URLSearchParams(window.location.search);
+            var catKey = params.get('cat');
+            var grid = document.getElementById('galleryGrid');
+            grid.innerHTML = '';
+
+            if (!catKey) {
+                // Level 1: categories
+                document.getElementById('seriesTitle').textContent = t.listTitle;
+                document.getElementById('seriesDesc').textContent = t.listDesc;
+                document.getElementById('galleryCount').textContent =
+                    t.countCat.replace('{n}', JUMPBOOK_CONFIG.categories.length);
+                document.getElementById('backLink').setAttribute('data-i18n', 'back');
+                document.getElementById('backLink').textContent = t.backGoods;
+
+                JUMPBOOK_CONFIG.categories.forEach(function(cat) {
+                    var imgCount = cat.issues.reduce(function(a, i) { return a + i.files.length; }, 0);
+                    var coverIssue = cat.issues[0];
+                    var coverSrc = coverIssue
+                        ? encodePath(JUMPBOOK_CONFIG.imagePath + coverIssue.dir + '/' + coverIssue.cover)
+                        : '';
+
+                    var a = document.createElement('a');
+                    a.className = 'gallery-item';
+                    a.href = 'jumpbook-browser.html?cat=' + encodeURIComponent(cat.key);
+
+                    var wrap = document.createElement('div');
+                    wrap.className = 'gallery-item-img';
+                    var img = document.createElement('img');
+                    img.src = coverSrc;
+                    img.alt = (cat.title && cat.title[lang]) || cat.key;
+                    img.loading = 'lazy';
+                    if (coverIssue && coverIssue.zoomin) img.className = 'zoomin';
+                    wrap.appendChild(img);
+                    a.appendChild(wrap);
+
+                    var title = document.createElement('div');
+                    title.className = 'gallery-item-title';
+                    title.textContent = (cat.title && cat.title[lang]) || cat.key;
+                    a.appendChild(title);
+
+                    var idx = document.createElement('div');
+                    idx.className = 'gallery-item-index';
+                    idx.textContent = t.countIssue.replace('{n}', cat.issues.length)
+                        + ' · ' + t.imgCount.replace('{n}', imgCount);
+                    a.appendChild(idx);
+
+                    grid.appendChild(a);
+                });
+            } else {
+                // Level 2: issues of selected category
+                var cat = null;
+                JUMPBOOK_CONFIG.categories.forEach(function(c) { if (c.key === catKey) cat = c; });
+
+                document.getElementById('seriesTitle').textContent =
+                    (cat && cat.title && cat.title[lang]) || catKey;
+                document.getElementById('seriesDesc').textContent = t.catDesc;
+                document.getElementById('galleryCount').textContent =
+                    t.countIssue.replace('{n}', cat ? cat.issues.length : 0);
+                document.getElementById('backLink').setAttribute('data-i18n', 'backCats');
+                document.getElementById('backLink').textContent = t.backCats;
+                document.getElementById('backLink').href = 'jumpbook-browser.html';
+
+                if (!cat) return;
+                cat.issues.forEach(function(issue, i) {
+                    var a = document.createElement('a');
+                    a.className = 'gallery-item';
+                    a.href = 'jumpbook-gallery.html?cat=' + encodeURIComponent(cat.key) + '&issue=' + i;
+
+                    var wrap = document.createElement('div');
+                    wrap.className = 'gallery-item-img';
+                    var img = document.createElement('img');
+                    img.src = encodePath(JUMPBOOK_CONFIG.imagePath + issue.dir + '/' + issue.cover);
+                    img.alt = issue.label;
+                    img.loading = 'lazy';
+                    if (issue.zoomin) img.className = 'zoomin';
+                    wrap.appendChild(img);
+                    a.appendChild(wrap);
+
+                    var title = document.createElement('div');
+                    title.className = 'gallery-item-title';
+                    title.textContent = issue.label;
+                    a.appendChild(title);
+
+                    var idx = document.createElement('div');
+                    idx.className = 'gallery-item-index';
+                    idx.textContent = t.imgCount.replace('{n}', issue.files.length);
+                    a.appendChild(idx);
+
+                    grid.appendChild(a);
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', render);
+        window.addEventListener('langchange', render);
+
+        const translations = {
+            zh: {
+                'nav-site': '井上博物館', 'nav-works': '作品', 'nav-goods': '收藏',
+                'nav-about': '关于', 'nav-guestbook': '留言', 'lang-label': '语言',
+                'back': '← 返回 SLAM DUNK 收藏', 'backCats': '← 返回 JUMP 杂志分类',
+                'footer': '© 2024 Inoue Museum'
+            },
+            en: {
+                'nav-site': 'Inoue Museum', 'nav-works': 'Works', 'nav-goods': 'Collection',
+                'nav-about': 'About', 'nav-guestbook': 'Guestbook', 'lang-label': 'Lang',
+                'back': '← Back to SLAM DUNK', 'backCats': '← Back to JUMP Magazine',
+                'footer': '© 2024 Inoue Museum'
+            },
+            ja: {
+                'nav-site': '井上博物館', 'nav-works': '作品', 'nav-goods': 'コレクション',
+                'nav-about': '紹介', 'nav-guestbook': '掲示板', 'lang-label': '言語',
+                'back': '← SLAM DUNK コレクションに戻る', 'backCats': '← ジャンプ雑誌に戻る',
+                'footer': '© 2024 井上博物館'
+            }
+        };
+    </script>
+</body>
+</html>

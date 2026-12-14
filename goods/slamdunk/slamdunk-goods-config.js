@@ -3,7 +3,7 @@
  * SlamDunk Goods Category Configuration
  *
  * ============================================================
- *  图片上传位置：images/goods/slamdunk/ 对应子目录
+ *  图片上传位置：https://img.inouemuseum.com/images/goods/slamdunk/ 对应子目录
  *  配置方法：修改下方 cover 字段为封面图路径即可
  * ============================================================
  */
@@ -11,7 +11,7 @@ const slamdunkGoodsConfig = {
     categories: [
         {
             key:   "cards",
-            cover: "../../../images/goods/slamdunk/card/cardseries/1997-cardass-masters.png",
+            cover: "https://img.inouemuseum.com/images/goods/slamdunk/card/cardseries/1997-cardass-masters.png",
             link:  "card/series-browser.html",
             title: {
                 zh: "卡牌",
@@ -22,7 +22,7 @@ const slamdunkGoodsConfig = {
         },
         {
             key:   "telcard",
-            cover: "../../../images/goods/slamdunk/telcard/telcard-cat.jpg",
+            cover: "https://img.inouemuseum.com/images/goods/slamdunk/telcard/telcard-cat.jpg",
             link:  "telcard/telcard-gallery.html",
             title: {
                 zh: "电话卡",
@@ -33,7 +33,7 @@ const slamdunkGoodsConfig = {
         },
         {
             key:   "figures",
-            cover: "../../../images/goods/slamdunk/figure/figure-cat.jpg",
+            cover: "https://img.inouemuseum.com/images/goods/slamdunk/figure/figure-cat.jpg",
             link:  "#",
             title: {
                 zh: "手办",
@@ -44,8 +44,8 @@ const slamdunkGoodsConfig = {
         },
         {
             key:   "jumpbook",
-            cover: "../../../images/goods/slamdunk/jumpbook/jumpbook-cat.jpg",
-            link:  "#",
+            cover: "https://img.inouemuseum.com/images/goods/slamdunk/jumpbook/jumpbook-cat.jpg",
+            link:  "jumpbook/jumpbook-browser.html",
             title: {
                 zh: "JUMP杂志",
                 en: "JUMP Magazine",
@@ -55,8 +55,8 @@ const slamdunkGoodsConfig = {
         },
         {
             key:   "calendar",
-            cover: "../../../images/goods/slamdunk/calendar/calendar-cat.jpg",
-            link:  "#",
+            cover: "https://img.inouemuseum.com/images/goods/slamdunk/calendar/calendar-cat.jpg",
+            link:  "calendar/calendar-browser.html",
             title: {
                 zh: "日历",
                 en: "Calendar",
@@ -66,7 +66,7 @@ const slamdunkGoodsConfig = {
         },
         {
             key:   "tfsd",
-            cover: "../../../images/goods/slamdunk/tfsd/tfsd-cat.jpg",
+            cover: "https://img.inouemuseum.com/images/goods/slamdunk/tfsd/tfsd-cat.jpg",
             link:  "#",
             title: {
                 zh: "TFSD大电影周边",
@@ -77,7 +77,7 @@ const slamdunkGoodsConfig = {
         },
         {
             key:   "jump-goods",
-            cover: "../../../images/goods/slamdunk/jumpgoods/jumpgoods-cat.jpg",
+            cover: "https://img.inouemuseum.com/images/goods/slamdunk/jumpgoods/jumpgoods-cat.jpg",
             link:  "#",
             title: {
                 zh: "JUMP周边",
@@ -88,7 +88,7 @@ const slamdunkGoodsConfig = {
         },
         {
             key:   "toei",
-            cover: "../../../images/goods/slamdunk/toei/toei-cat.jpg",
+            cover: "https://img.inouemuseum.com/images/goods/slamdunk/toei/toei-cat.jpg",
             link:  "#",
             title: {
                 zh: "东映动画周边",
@@ -99,7 +99,7 @@ const slamdunkGoodsConfig = {
         },
         {
             key:   "manga",
-            cover: "../../../images/goods/slamdunk/manga/manga-cat.jpg",
+            cover: "https://img.inouemuseum.com/images/goods/slamdunk/manga/manga-cat.jpg",
             link:  "#",
             title: {
                 zh: "漫画单行本",
@@ -110,7 +110,7 @@ const slamdunkGoodsConfig = {
         },
         {
             key:   "shoes",
-            cover: "../../../images/goods/slamdunk/shoes/shoes-cat.jpg",
+            cover: "https://img.inouemuseum.com/images/goods/slamdunk/shoes/shoes-cat.jpg",
             link:  "#",
             title: {
                 zh: "球鞋",

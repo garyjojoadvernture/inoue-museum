@@ -1,4 +1,5 @@
-# Git ignore file for SLAMDUNK card gallery
+# Git ignore file for Inoue Museum
+# 图片已全部迁移到 Cloudflare R2，本仓库只托管网站代码
 
 # System files
 .DS_Store
@@ -16,53 +17,24 @@ npm-debug.log*
 *.tmp
 *.temp
 
-# Large image files - explicitly allow card gallery images
-# Card gallery images (use ! to negate ignore)
-!images/goods/slamdunk/card/1997CardassMasters/*.jpg
-!images/goods/slamdunk/card/1997CardassMasters/*.jpeg
-!images/goods/slamdunk/card/1997CardassMasters/*.png
-!images/goods/slamdunk/card/1997CardassMasters/*.gif
-!images/goods/slamdunk/card/1997CardassMasters/*.webp
-!images/goods/slamdunk/card/1997CardassMasters/*.avif
+# Cloudflare R2 凭证（含密钥，禁止提交）
+tools/.r2.env
 
-!images/goods/slamdunk/card/seriesB/*.jpg
-!images/goods/slamdunk/card/seriesB/*.jpeg
-!images/goods/slamdunk/card/seriesB/*.png
-!images/goods/slamdunk/card/seriesB/*.gif
-!images/goods/slamdunk/card/seriesB/*.webp
-!images/goods/slamdunk/card/seriesB/*.avif
+# 图片资源全部走 R2，不再提交新图片到仓库
+# （git 已跟踪的历史图片不受 gitignore 影响，保持原样）
+images/
+images-opt/
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.avif
+*.heic
 
-!images/goods/slamdunk/card/1994CardassSlamDunk/*.jpg
-!images/goods/slamdunk/card/1994CardassSlamDunk/*.jpeg
-!images/goods/slamdunk/card/1994CardassSlamDunk/*.png
-!images/goods/slamdunk/card/1994CardassSlamDunk/*.gif
-!images/goods/slamdunk/card/1994CardassSlamDunk/*.webp
-!images/goods/slamdunk/card/1994CardassSlamDunk/*.avif
-
-!images/goods/slamdunk/card/ppcard/*.jpg
-!images/goods/slamdunk/card/ppcard/*.jpeg
-!images/goods/slamdunk/card/ppcard/*.png
-!images/goods/slamdunk/card/ppcard/*.gif
-!images/goods/slamdunk/card/ppcard/*.webp
-!images/goods/slamdunk/card/ppcard/*.avif
-
-!images/goods/slamdunk/card/jumbocard/*.jpg
-!images/goods/slamdunk/card/jumbocard/*.jpeg
-!images/goods/slamdunk/card/jumbocard/*.png
-!images/goods/slamdunk/card/jumbocard/*.gif
-!images/goods/slamdunk/card/jumbocard/*.webp
-!images/goods/slamdunk/card/jumbocard/*.avif
-
-!images/goods/slamdunk/card/cardseries/*.jpg
-!images/goods/slamdunk/card/cardseries/*.jpeg
-!images/goods/slamdunk/card/cardseries/*.png
-!images/goods/slamdunk/card/cardseries/*.gif
-!images/goods/slamdunk/card/cardseries/*.webp
-!images/goods/slamdunk/card/cardseries/*.avif
-
-!images/goods/slamdunk/card/*.jpg
-!images/goods/slamdunk/card/*.jpeg
-!images/goods/slamdunk/card/*.png
-!images/goods/slamdunk/card/*.gif
-!images/goods/slamdunk/card/*.webp
-!images/goods/slamdunk/card/*.avif
+# 发布目录与工具临时文件
+release/
+release_*/
+.wrangler/
+tools/.wrangler/
+tools/__pycache__/

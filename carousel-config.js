@@ -12,7 +12,7 @@ const carouselConfig = {
     // 轮播项配置
     slides: [
         {
-            image: "images/homepage/carousel/1.jpg",
+            image: "https://img.inouemuseum.com/images/homepage/carousel/1.jpg",
             link: "goods/slamdunk/slamdunkgoods.html",
             title: {
                 zh: "灌篮高手",
@@ -21,7 +21,7 @@ const carouselConfig = {
             }
         },
         {
-            image: "images/homepage/carousel/2.jpg",
+            image: "https://img.inouemuseum.com/images/homepage/carousel/2.jpg",
             link: "goods/slamdunk/telcard/telcard-gallery.html",
             title: {
                 zh: "电话卡",

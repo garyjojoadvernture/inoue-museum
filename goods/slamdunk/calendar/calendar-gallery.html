@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SLAMDUNK Calendar Gallery</title>
+    <link rel="stylesheet" href="../../../css/style.css">
+    <link rel="stylesheet" href="../../../css/navigation.css">
+    <style>
+        .back-link {
+            display: inline-block;
+            font-size: 13px;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+            margin-bottom: var(--spacing-lg);
+            border-bottom: 1px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--color-text);
+            border-bottom-color: var(--color-text);
+            opacity: 1;
+        }
+
+        .gallery-header {
+            margin-bottom: var(--spacing-lg);
+            padding-bottom: var(--spacing-md);
+            border-bottom: 1px solid var(--color-border-light);
+        }
+
+        .gallery-header h2 {
+            font-family: var(--font-serif);
+            font-size: 22px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .gallery-count {
+            font-size: 13px;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            background: var(--color-bg-alt);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-2px);
+        }
+
+        .gallery-item img {
+            display: block;
+            width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .gallery-item .page-num {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            font-family: var(--font-mono);
+            font-size: 11px;
+            color: rgba(255,255,255,0.8);
+            background: rgba(0,0,0,0.3);
+            padding: 2px 6px;
+            border-radius: 2px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(255,255,255,0.96);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: var(--color-text-light);
+            cursor: pointer;
+            z-index: 10;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--color-text);
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 36px;
+            color: var(--color-text-light);
+            cursor: pointer;
+            padding: 16px;
+            z-index: 10;
+            transition: color 0.2s;
+        }
+
+        .modal-nav:hover {
+            color: var(--color-text);
+        }
+
+        .modal-nav.prev { left: 12px; }
+        .modal-nav.next { right: 12px; }
+
+        .modal-img {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+        }
+
+        .modal-info {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            color: var(--color-text-light);
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+
+            .modal-nav {
+                font-size: 24px;
+                padding: 8px;
+            }
+
+            .modal-nav.prev { left: 4px; }
+            .modal-nav.next { right: 4px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="top-nav">
+        <div class="top-nav-inner">
+            <a href="../../../index.html" class="nav-site">井上博物館</a>
+            <div class="nav-links">
+                <a href="../../../work/inouework.html" data-i18n="nav-works">作品</a>
+                <a href="../slamdunkgoods.html" class="active" data-i18n="nav-goods">收藏</a>
+                <a href="../../../about.html" data-i18n="nav-about">关于</a>
+                <a href="../../../guestbook.html" data-i18n="nav-guestbook">留言</a>
+            </div>
+            <div class="language-switcher">
+                <div class="language-dropdown">
+                    <button class="language-btn" onmouseover="showLanguageMenu()" onmouseout="hideLanguageMenu()">
+                        <span data-i18n="lang-label">语言</span><span class="arrow">&#9662;</span>
+                    </button>
+                    <div class="language-list" onmouseover="keepLanguageMenu()" onmouseout="hideLanguageMenu()">
+                        <button class="language-option selected" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+                        <button class="language-option" data-lang="en" onclick="switchLanguage('en')">English</button>
+                        <button class="language-option" data-lang="ja" onclick="switchLanguage('ja')">日本語</button>
+                    </div>
+                </div>
+            </div>
+            <button class="nav-toggle" onclick="openMobileMenu()">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+    <div class="nav-spacer"></div>
+
+    <!-- Mobile Overlay -->
+    <div class="nav-overlay" id="navOverlay">
+        <button class="nav-close" onclick="closeMobileMenu()">&times;</button>
+        <ul class="nav-overlay-links">
+            <li><a href="../../../work/inouework.html" data-i18n="nav-works">作品</a></li>
+            <li><a href="../slamdunkgoods.html" data-i18n="nav-goods">收藏</a></li>
+            <li><a href="../../../about.html" data-i18n="nav-about">关于</a></li>
+            <li><a href="../../../guestbook.html" data-i18n="nav-guestbook">留言</a></li>
+        </ul>
+        <div class="nav-overlay-lang">
+            <button class="selected" data-lang="zh" onclick="switchLanguage('zh')">中文</button>
+            <button data-lang="en" onclick="switchLanguage('en')">EN</button>
+            <button data-lang="ja" onclick="switchLanguage('ja')">JP</button>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <main class="container-wide section">
+        <a href="calendar-browser.html" class="back-link" id="backLink" data-i18n="back">&larr; 返回日历</a>
+
+        <div class="gallery-header">
+            <h2 id="galleryTitle"></h2>
+            <p class="gallery-count" id="galleryCount"></p>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <button class="modal-close" onclick="closeModal()">&times;</button>
+        <button class="modal-nav prev" onclick="navigateModal(-1)">&lsaquo;</button>
+        <button class="modal-nav next" onclick="navigateModal(1)">&rsaquo;</button>
+        <img class="modal-img" id="modalImg" src="" alt="">
+        <div class="modal-info" id="modalInfo"></div>
+    </div>
+
+    <script src="calendar-config.js"></script>
+    <script src="../../../js/navigation.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const seriesKey = urlParams.get('series') || '1997';
+        const config = CALENDAR_CONFIGS[seriesKey];
+        const basePath = 'https://img.inouemuseum.com/images/goods/slamdunk/calendar/' + (config ? config.dir : '1997') + '/';
+        const files = config ? config.files : [];
+
+        let currentIndex = 0;
+
+        const i18n = {
+            zh: { back: '← 返回日历', count: '共 {n} 页' },
+            en: { back: '← Back to calendars', count: '{n} pages' },
+            ja: { back: '← カレンダーに戻る', count: '{n} ページ' }
+        };
+
+        const translations = {
+            zh: { 'nav-works':'作品','nav-goods':'收藏','nav-about':'关于','nav-guestbook':'留言','lang-label':'语言','back':'← 返回日历' },
+            en: { 'nav-works':'Works','nav-goods':'Collection','nav-about':'About','nav-guestbook':'Guestbook','lang-label':'Lang','back':'← Back' },
+            ja: { 'nav-works':'作品','nav-goods':'コレクション','nav-about':'紹介','nav-guestbook':'掲示板','lang-label':'言語','back':'← 戻る' }
+        };
+
+        function render() {
+            if (!config) return;
+            const t = i18n[currentLang] || i18n.zh;
+            const grid = document.getElementById('galleryGrid');
+
+            document.getElementById('galleryTitle').textContent = config.title;
+            document.getElementById('galleryCount').textContent = t.count.replace('{n}', files.length);
+            document.getElementById('backLink').textContent = t.back;
+
+            grid.innerHTML = files.map((file, i) =>
+                '<div class="gallery-item" onclick="openModal(' + i + ')">' +
+                    '<img src="' + basePath + file + '" alt="' + (i + 1) + '" loading="lazy">' +
+                    '<span class="page-num">' + (i + 1) + '</span>' +
+                '</div>'
+            ).join('');
+        }
+
+        function openModal(index) {
+            currentIndex = index;
+            updateModal();
+            document.getElementById('modalOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function navigateModal(dir) {
+            currentIndex = (currentIndex + dir + files.length) % files.length;
+            updateModal();
+        }
+
+        function updateModal() {
+            document.getElementById('modalImg').src = basePath + files[currentIndex];
+            document.getElementById('modalInfo').textContent = (currentIndex + 1) + ' / ' + files.length;
+        }
+
+        document.getElementById('modalOverlay').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (!document.getElementById('modalOverlay').classList.contains('active')) return;
+            if (e.key === 'Escape') closeModal();
+            if (e.key === 'ArrowLeft') navigateModal(-1);
+            if (e.key === 'ArrowRight') navigateModal(1);
+        });
+
+        document.addEventListener('DOMContentLoaded', render);
+        window.addEventListener('langchange', render);
+    </script>
+</body>
+</html>
