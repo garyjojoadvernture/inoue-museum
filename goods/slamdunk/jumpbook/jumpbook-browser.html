@@ -263,7 +263,7 @@
                     var img = document.createElement('img');
                     img.src = coverSrc;
                     img.alt = (cat.title && cat.title[lang]) || cat.key;
-                    img.loading = 'lazy';
+                    img.loading = 'eager';
                     if (coverIssue && coverIssue.zoomin) img.className = 'zoomin';
                     wrap.appendChild(img);
                     a.appendChild(wrap);
@@ -306,7 +306,7 @@
                     var img = document.createElement('img');
                     img.src = encodePath(JUMPBOOK_CONFIG.imagePath + issue.dir + '/' + issue.cover);
                     img.alt = issue.label;
-                    img.loading = 'lazy';
+                    img.loading = 'eager';
                     if (issue.zoomin) img.className = 'zoomin';
                     wrap.appendChild(img);
                     a.appendChild(wrap);

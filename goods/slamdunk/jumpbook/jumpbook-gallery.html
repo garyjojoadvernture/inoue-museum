@@ -299,7 +299,7 @@
                 var img = document.createElement('img');
                 img.src = imgSrc(file);
                 img.alt = currentIssue.label + ' #' + (i + 1);
-                img.loading = 'lazy';
+                img.loading = 'eager';
                 if (currentIssue.zoomin) img.className = 'zoomin';
                 div.appendChild(img);
                 grid.appendChild(div);
